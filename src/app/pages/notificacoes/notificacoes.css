@@ -1,0 +1,185 @@
+
+.central-notificacoes {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    color: #222;
+}
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cabecalho h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+
+.cabecalho p {
+    margin: 0;
+    color: #666;
+    line-height: 1.5;
+}
+
+.resumo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.filtros {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.filtros button {
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 9px 18px;
+    background: #fff;
+    color: #444;
+    cursor: pointer;
+    font: inherit;
+}
+
+.filtros button.selecionado {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+.notificacao {
+    border: 1px solid #ddd;
+    border-left: 4px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.notificacao.nao-lida {
+    border-left-color: #2563eb;
+    background: #eff6ff;
+}
+
+.notificacao-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.notificacao h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.notificacao p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #444;
+    margin: 12px 0;
+}
+
+.notificacao small {
+    font-size: 12px;
+    color: #666;
+}
+
+.indicador {
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.botao {
+    display: inline-block;
+    border: 1px solid transparent;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao.principal {
+    background: #2563eb;
+    color: #fff;
+}
+
+.botao.secundario {
+    background: #fff;
+    color: #333;
+    border-color: #ccc;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.vazio {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f8f8f8;
+    border-radius: 12px;
+}
+
+.vazio h2 {
+    font-size: 20px;
+}
+
+.vazio p {
+    color: #666;
+}
+
+.erro {
+    background: #fef2f2;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+
+    .central-notificacoes {
+        padding: 20px 12px;
+    }
+
+    .cabecalho {
+        flex-direction: column;
+    }
+
+    .notificacao {
+        padding: 14px;
+    }
+
+    .acoes .botao {
+        text-align: center;
+    }
+}

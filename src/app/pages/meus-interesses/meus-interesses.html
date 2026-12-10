@@ -1,0 +1,231 @@
+
+<section class="gerenciamento">
+
+    <header class="cabecalho">
+
+        <h1>Meus interesses</h1>
+
+        <p>
+            Acompanhe os itens pelos quais
+            você deseja receber avisos.
+        </p>
+
+    </header>
+
+    @if (sucesso) {
+
+        <div class="mensagem sucesso" role="status">
+            {{ sucesso }}
+        </div>
+    }
+
+    @if (erro) {
+
+        <div class="mensagem erro" role="alert">
+            {{ erro }}
+        </div>
+    }
+
+    @if (carregando) {
+
+        <p>Carregando interesses...</p>
+
+    } @else if (erroListagem) {
+
+        <div class="mensagem erro" role="alert">
+            {{ erroListagem }}
+        </div>
+
+        <button
+            class="botao secundario"
+            (click)="carregarInteresses()"
+        >
+            Tentar novamente
+        </button>
+
+    } @else {
+
+        <div class="painel">
+
+            <h2>Aguardando disponibilidade</h2>
+
+            @if (ativos.length === 0) {
+
+                <p>
+                    Você não possui interesses ativos.
+                </p>
+
+                <a routerLink="/catalogo">
+                    Explorar catálogo
+                </a>
+            }
+
+            @for (
+                interesse of ativos;
+                track interesse.id
+            ) {
+
+                <article class="interesse">
+
+                    <div class="item-conteudo">
+
+                        <img
+                            [src]="interesse.item.imagem"
+                            [alt]="interesse.item.nome"
+                            loading="lazy"
+                        >
+
+                        <div>
+
+                            <h3>
+                                {{ interesse.item.nome }}
+                            </h3>
+
+                            <p>
+                                {{ interesse.item.categoria }}
+                            </p>
+
+                            <p>
+
+                                {{
+                                    interesse.itemAtivo
+
+                                        ? formatarStatus(
+                                            interesse.item.status
+                                        )
+
+                                        : 'Item desativado'
+                                }}
+
+                            </p>
+
+                            <small>
+                                Interesse registrado em:
+                                {{ interesse.criadoEm | date:'dd/MM/yyyy' }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    @if (interesse.itemAtivo) {
+
+                        <p>
+                            Você receberá um aviso quando
+                            este item voltar a ficar disponível.
+                        </p>
+
+                    } @else {
+
+                        <p>
+                            Este item foi desativado.
+                            Você poderá cancelar seu interesse.
+                        </p>
+                    }
+
+                    <div class="acoes">
+
+                        @if (interesse.itemAtivo) {
+
+                            <a
+                                class="botao secundario"
+                                [routerLink]="[
+                                    '/item',
+                                    interesse.item.id
+                                ]"
+                            >
+                                Ver item
+                            </a>
+                        }
+
+                        <button
+                            class="botao perigo"
+                            (click)="cancelar(interesse)"
+                            [disabled]="processando"
+                        >
+                            Cancelar interesse
+                        </button>
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+
+        <div class="painel">
+
+            <h2>Histórico de interesses</h2>
+
+            @if (historico.length === 0) {
+
+                <p>Nenhum interesse encerrado.</p>
+            }
+
+            @for (
+                interesse of historico;
+                track interesse.id
+            ) {
+
+                <article class="interesse">
+
+                    <div class="item-conteudo">
+
+                        <img
+                            [src]="interesse.item.imagem"
+                            [alt]="interesse.item.nome"
+                            loading="lazy"
+                        >
+
+                        <div>
+
+                            <h3>
+                                {{ interesse.item.nome }}
+                            </h3>
+
+                            <p>
+                                {{ interesse.item.categoria }}
+                            </p>
+
+                            @if (interesse.notificadoEm) {
+
+                                <span class="status ativa">
+                                    Disponibilidade notificada
+                                </span>
+
+                                <p>
+                                    Notificação gerada em:
+                                    {{ interesse.notificadoEm | date:'dd/MM/yyyy HH:mm' }}
+                                </p>
+
+                            } @else {
+
+                                <span class="status inativa">
+                                    Cancelado
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    @if (interesse.itemAtivo) {
+
+                        <a
+                            class="botao secundario"
+                            [routerLink]="[
+                                '/item',
+                                interesse.item.id
+                            ]"
+                        >
+                            Ver item
+                        </a>
+                    }
+
+                </article>
+            }
+
+        </div>
+    }
+
+</section>

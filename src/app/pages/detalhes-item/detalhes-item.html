@@ -1,12 +1,21 @@
+@if (carregando) {
+  <p>Carregando item...</p>
+}
+
+@if (erro) {
+  <p>{{ erro }}</p>
+}
+
 @if (item) {
 
   <section class="detalhes">
 
     <div class="imagem">
-      <img
-        [src]="item.imagem"
-        [alt]="item.nome"
-      >
+      <app-galeria-item
+      [itemId]="item.id"
+      [nome]="item.nome"
+      [imagemPadrao]="item.imagem"
+      ></app-galeria-item>
     </div>
 
     <div class="informacoes">
@@ -71,9 +80,39 @@
 
         } @else {
 
-          <button class="botao-secundario">
-            Quero ser avisado quando estiver disponível
-          </button>
+          
+<button
+    type="button"
+    (click)="registrarInteresse()"
+    [disabled]="interesseProcessando"
+>
+    {{
+        interesseProcessando
+            ? 'Registrando...'
+            : 'Quero ser avisado'
+    }}
+</button>
+
+@if (mensagemInteresse) {
+
+    <p
+        role="status"
+        style="color: #166534;"
+    >
+        {{ mensagemInteresse }}
+    </p>
+}
+
+@if (erroInteresse) {
+
+    <p
+        role="alert"
+        style="color: #b91c1c;"
+    >
+        {{ erroInteresse }}
+    </p>
+}
+
 
         }
 

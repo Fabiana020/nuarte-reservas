@@ -1,111 +1,141 @@
+
 <section class="solicitacoes-nuarte">
 
-  <div class="topo">
+  <h1>Solicitações para avaliação do NUARTE</h1>
 
-    <h1>Solicitações do NUARTE</h1>
+  <p>
+    Avalie as solicitações deferidas
+    pelos professores responsáveis.
+  </p>
 
-    <p>
-      Analise as solicitações previamente
-      deferidas pelos professores responsáveis.
+  @if (erro) {
+
+    <p class="erro" role="alert">
+      {{ erro }}
     </p>
 
-  </div>
+    <button
+      type="button"
+      [disabled]="carregando || avaliando"
+      (click)="carregarSolicitacoes()"
+    >
+      Atualizar solicitações
+    </button>
 
-  @if (solicitacoes.length === 0) {
+  }
 
-    <div class="vazio">
+  @if (carregando) {
 
-      <p>
-        Não há solicitações aguardando análise do NUARTE.
-      </p>
+    <p>Carregando solicitações...</p>
 
-    </div>
+  } @else if (solicitacoes.length === 0) {
+
+    @if (!erro) {
+
+      <p>Nenhuma solicitação pendente.</p>
+
+    }
 
   } @else {
 
-    <div class="lista">
+    <div class="solicitacoes">
 
       @for (
         solicitacao of solicitacoes;
         track solicitacao.id
       ) {
 
-        <article class="solicitacao-card">
+        <div class="solicitacao-card">
 
-          <div class="cabecalho">
+          <h2>
+            Solicitação #{{ solicitacao.id }}
+          </h2>
 
-            <div>
+          <p>
+            <strong>Aluno:</strong>
+            {{ solicitacao.aluno }}
+          </p>
 
-              <span class="numero">
-                Solicitação
-              </span>
+          <p>
+            <strong>Professor responsável:</strong>
+            {{ solicitacao.professor }}
+          </p>
 
-              <h2>
-                {{ solicitacao.finalidade }}
-              </h2>
+          <p>
+            <strong>Data:</strong>
 
-            </div>
+            {{ solicitacao.dataSolicitacao
+              | date:'dd/MM/yyyy HH:mm' }}
+          </p>
 
-            <span class="status">
-              Aguardando análise
-            </span>
+          <p>
+            <strong>Finalidade:</strong>
+            {{ solicitacao.finalidade }}
+          </p>
 
-          </div>
+          <p>
+            <strong>Avaliação do professor:</strong>
+            Deferida
+          </p>
 
-          <div class="dados">
+          @if (solicitacao.observacaoProfessor) {
 
             <p>
-              <strong>Professor responsável:</strong>
-              {{ solicitacao.professor }}
+              <strong>Observação do professor:</strong>
+
+              {{ solicitacao.observacaoProfessor }}
             </p>
 
-          </div>
+          }
 
-          <div class="itens">
+          <h3>Itens solicitados</h3>
 
-            <h3>Itens solicitados</h3>
+          <ul>
 
             @for (
               item of solicitacao.itens;
               track item.id
             ) {
 
-              <div class="item">
+              <li>
 
-                <img
-                  [src]="item.imagem"
-                  [alt]="item.nome"
-                >
+                {{ item.nome }}
 
-                <div>
+                @if (item.status === 'DISPONIVEL') {
 
-                  <strong>
-                    {{ item.nome }}
-                  </strong>
+                  <span class="disponivel">
+                    — Disponível
+                  </span>
 
-                  <p>
-                    {{ item.categoria }}
-                  </p>
+                } @else {
 
-                </div>
+                  <span class="indisponivel">
+                    — Indisponível
+                  </span>
 
-              </div>
+                }
+
+              </li>
 
             }
 
-          </div>
+          </ul>
 
           <div class="acoes">
 
             <button
+              type="button"
               class="aprovar"
+              [disabled]="avaliando"
               (click)="aprovar(solicitacao.id)"
             >
               Aprovar
             </button>
 
             <button
+              type="button"
               class="negar"
+              [disabled]="avaliando"
               (click)="negar(solicitacao.id)"
             >
               Negar
@@ -113,7 +143,7 @@
 
           </div>
 
-        </article>
+        </div>
 
       }
 

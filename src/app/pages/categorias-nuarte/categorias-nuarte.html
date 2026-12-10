@@ -1,0 +1,210 @@
+
+<section class="gerenciamento">
+
+    <header class="cabecalho">
+
+        <h1>Gerenciamento de categorias</h1>
+
+        <p>
+            Cadastre e organize as categorias
+            do acervo do NUARTE.
+        </p>
+
+    </header>
+
+    @if (sucesso) {
+
+        <div class="mensagem sucesso" role="status">
+            {{ sucesso }}
+        </div>
+    }
+
+    @if (erro) {
+
+        <div class="mensagem erro" role="alert">
+            {{ erro }}
+        </div>
+    }
+
+    <!-- FORMULÁRIO -->
+
+    <div class="painel">
+
+        <h2>
+            {{
+                categoriaEditando === null
+                    ? 'Nova categoria'
+                    : 'Editar categoria'
+            }}
+        </h2>
+
+        <form (ngSubmit)="salvar()">
+
+            <div class="campo">
+
+                <label for="nome">
+                    Nome da categoria
+                </label>
+
+                <input
+                    id="nome"
+                    name="nome"
+                    type="text"
+                    [(ngModel)]="nome"
+                    placeholder="Ex.: Vestimentas"
+                    maxlength="100"
+                    [disabled]="processando"
+                    required
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="descricao">
+                    Descrição
+                </label>
+
+                <textarea
+                    id="descricao"
+                    name="descricao"
+                    [(ngModel)]="descricao"
+                    placeholder="Descreva a categoria"
+                    rows="3"
+                    [disabled]="processando"
+                ></textarea>
+
+            </div>
+
+            <div class="acoes">
+
+                <button
+                    type="submit"
+                    class="botao principal"
+                    [disabled]="processando"
+                >
+                    {{
+                        processando
+                            ? 'Processando...'
+                            : categoriaEditando === null
+                                ? 'Cadastrar categoria'
+                                : 'Salvar alterações'
+                    }}
+                </button>
+
+                @if (categoriaEditando !== null) {
+
+                    <button
+                        type="button"
+                        class="botao secundario"
+                        (click)="cancelarEdicao()"
+                        [disabled]="processando"
+                    >
+                        Cancelar
+                    </button>
+                }
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- LISTAGEM -->
+
+    <div class="painel">
+
+        <h2>Categorias cadastradas</h2>
+
+        @if (carregando) {
+
+            <p>Carregando categorias...</p>
+
+        } @else if (erroListagem) {
+
+            <div class="mensagem erro" role="alert">
+                {{ erroListagem }}
+            </div>
+
+            <button
+                class="botao secundario"
+                (click)="carregarCategorias()"
+            >
+                Tentar novamente
+            </button>
+
+        } @else if (categorias.length === 0) {
+
+            <p>Nenhuma categoria cadastrada.</p>
+
+        } @else {
+
+            <div class="lista-categorias">
+
+                @for (
+                    categoria of categorias;
+                    track categoria.id
+                ) {
+
+                    <article class="categoria">
+
+                        <div class="categoria-info">
+
+                            <h3>{{ categoria.nome }}</h3>
+
+                            <p>
+                                {{
+                                    categoria.descricao ||
+                                    'Sem descrição.'
+                                }}
+                            </p>
+
+                            <span
+                                class="status"
+                                [class.ativa]="categoria.ativo"
+                                [class.inativa]="!categoria.ativo"
+                            >
+                                {{
+                                    categoria.ativo
+                                        ? 'Ativa'
+                                        : 'Desativada'
+                                }}
+                            </span>
+
+                        </div>
+
+                        <div class="acoes">
+
+                            <button
+                                class="botao secundario"
+                                (click)="iniciarEdicao(categoria)"
+                                [disabled]="processando"
+                            >
+                                Editar
+                            </button>
+
+                            <button
+                                class="botao"
+                                [class.perigo]="categoria.ativo"
+                                [class.reativar]="!categoria.ativo"
+                                (click)="alterarSituacao(categoria)"
+                                [disabled]="processando"
+                            >
+                                {{
+                                    categoria.ativo
+                                        ? 'Desativar'
+                                        : 'Reativar'
+                                }}
+                            </button>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</section>

@@ -9,6 +9,11 @@ import { NovaSolicitacao } from './pages/nova-solicitacao/nova-solicitacao';
 import { SolicitacoesProfessor } from './pages/solicitacoes-professor/solicitacoes-professor';
 import { SolicitacoesNuarte } from './pages/solicitacoes-nuarte/solicitacoes-nuarte';
 import { EmprestimosNuarte } from './pages/emprestimos-nuarte/emprestimos-nuarte';
+import { CategoriasNuarte } from './pages/categorias-nuarte/categorias-nuarte';
+import { ItensNuarte } from './pages/itens-nuarte/itens-nuarte';
+import { BolsistasNuarte } from './pages/bolsistas-nuarte/bolsistas-nuarte';
+import { MeusInteresses } from './pages/meus-interesses/meus-interesses';
+import { Notificacoes } from './pages/notificacoes/notificacoes';
 
 export const routes: Routes = [
   {
@@ -52,8 +57,28 @@ export const routes: Routes = [
     path: 'nuarte/emprestimos',
     component: EmprestimosNuarte
   },
+    {
+    path: 'nuarte/categorias',
+    component: CategoriasNuarte
+  },
+  {
+    path: 'nuarte/itens',
+    component: ItensNuarte
+  },
+  {
+    path: 'nuarte/bolsistas',
+    component: BolsistasNuarte
+  },
+  {
+    path: 'meus-interesses',
+    component: MeusInteresses
+  },
+  {
+    path: 'notificacoes',
+    component: Notificacoes
+  },
   {
     path: '**',
     redirectTo: 'catalogo'
-  }
+  },
 ];

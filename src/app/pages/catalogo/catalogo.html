@@ -10,6 +10,23 @@
 
   <div class="grid">
 
+    @if (carregando) {
+      <p>Carregando catálogo...</p>
+    }
+
+    @if (erro) {
+      <p>{{ erro }}</p>
+
+      <button (click)="carregarItens()">
+        Tentar novamente
+      </button>
+    }
+
+
+    @if (!carregando && !erro && itens.length === 0) {
+      <p>Nenhum item cadastrado no catálogo.</p>
+    }
+
     @for (item of itens; track item.id) {
 
       <app-item-card

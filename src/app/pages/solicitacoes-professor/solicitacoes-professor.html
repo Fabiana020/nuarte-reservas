@@ -1,58 +1,108 @@
+
 <section class="solicitacoes-professor">
 
-  <div class="topo">
-    <h1>Solicitações recebidas</h1>
+  <h1>Solicitações para avaliação</h1>
 
-    <p>
-      Analise as solicitações de empréstimo
-      vinculadas a você.
+  <p>
+    Avalie as solicitações encaminhadas
+    pelos alunos.
+  </p>
+
+  @if (erro) {
+
+    <p class="erro" role="alert">
+      {{ erro }}
     </p>
-  </div>
 
-  @if (solicitacoes.length === 0) {
+    <button
+      type="button"
+      [disabled]="carregando || avaliando"
+      (click)="carregarSolicitacoes()"
+    >
+      Atualizar solicitações
+    </button>
 
-    <p>
-      Não há solicitações aguardando sua análise.
-    </p>
+  }
+
+  @if (carregando) {
+
+    <p>Carregando solicitações...</p>
+
+  } @else if (solicitacoes.length === 0) {
+
+    @if (!erro) {
+
+      <p>Nenhuma solicitação pendente.</p>
+
+    }
 
   } @else {
 
-    <div class="lista">
+    <div class="solicitacoes">
 
-      @for (solicitacao of solicitacoes; track solicitacao.id) {
+      @for (
+        solicitacao of solicitacoes;
+        track solicitacao.id
+      ) {
 
-        <article class="solicitacao-card">
+        <div class="solicitacao-card">
 
           <h2>
-            {{ solicitacao.finalidade }}
+            Solicitação #{{ solicitacao.id }}
           </h2>
+
+          <p>
+            <strong>Aluno:</strong>
+            {{ solicitacao.aluno }}
+          </p>
 
           <p>
             <strong>Professor:</strong>
             {{ solicitacao.professor }}
           </p>
 
-          <div class="itens">
+          <p>
+            <strong>Data:</strong>
 
-            <strong>Itens solicitados:</strong>
+            {{ solicitacao.dataSolicitacao
+              | date:'dd/MM/yyyy HH:mm' }}
+          </p>
 
-            @for (item of solicitacao.itens; track item.id) {
-              <p>{{ item.nome }}</p>
+          <p>
+            <strong>Finalidade:</strong>
+            {{ solicitacao.finalidade }}
+          </p>
+
+          <h3>Itens solicitados</h3>
+
+          <ul>
+
+            @for (
+              item of solicitacao.itens;
+              track item.id
+            ) {
+
+              <li>{{ item.nome }}</li>
+
             }
 
-          </div>
+          </ul>
 
           <div class="acoes">
 
             <button
+              type="button"
               class="deferir"
+              [disabled]="avaliando"
               (click)="deferir(solicitacao.id)"
             >
               Deferir
             </button>
 
             <button
+              type="button"
               class="indeferir"
+              [disabled]="avaliando"
               (click)="indeferir(solicitacao.id)"
             >
               Indeferir
@@ -60,7 +110,7 @@
 
           </div>
 
-        </article>
+        </div>
 
       }
 

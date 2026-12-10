@@ -1,127 +1,325 @@
-<section class="emprestimos">
 
-  <h1>Empréstimos</h1>
+<section class="emprestimos-nuarte">
 
-  <h2>Aguardando retirada</h2>
+  <h1>Gerenciamento de empréstimos</h1>
 
-  @if (aprovadas.length === 0) {
+  <p>
+    Registre retiradas, devoluções e acompanhe
+    o histórico de empréstimos.
+  </p>
 
-    <p>
-      Nenhuma solicitação está aguardando retirada.
+  @if (erro) {
+
+    <p class="erro" role="alert">
+      {{ erro }}
     </p>
 
-  } @else {
-
-    @for (
-      solicitacao of aprovadas;
-      track solicitacao.id
-    ) {
-
-      <article class="card">
-
-        <h3>
-          {{ solicitacao.finalidade }}
-        </h3>
-
-        <p>
-          <strong>Professor:</strong>
-          {{ solicitacao.professor }}
-        </p>
-
-        <strong>Itens:</strong>
-
-        @for (
-          item of solicitacao.itens;
-          track item.id
-        ) {
-
-          <p>
-            {{ item.nome }}
-          </p>
-
-        }
-
-        <button
-          (click)="registrarRetirada(solicitacao)"
-        >
-          Registrar retirada
-        </button>
-
-      </article>
-
-    }
+    <button
+      type="button"
+      [disabled]="carregando || processando"
+      (click)="carregarDados()"
+    >
+      Atualizar dados
+    </button>
 
   }
 
+  @if (carregando) {
 
-  <h2>Empréstimos ativos</h2>
-
-  @if (emprestimos.length === 0) {
-
-    <p>
-      Nenhum empréstimo registrado.
-    </p>
+    <p>Carregando empréstimos...</p>
 
   } @else {
 
-    @for (
-      emprestimo of emprestimos;
-      track emprestimo.id
-    ) {
+    <!-- ================================== -->
+    <!-- AGUARDANDO RETIRADA -->
+    <!-- ================================== -->
 
-      <article class="card">
+    <h2>Aguardando retirada ({{ aprovadas.length }})</h2>
 
-        <h3>
-          Empréstimo
-        </h3>
+    @if (aprovadas.length === 0) {
 
-        @for (
-          registro of emprestimo.itens;
-          track registro.item.id
-        ) {
+      <p>Nenhuma solicitação aguardando retirada.</p>
 
-          <div class="item-emprestado">
+    } @else {
 
-            <div>
+      @for (
+        solicitacao of aprovadas;
+        track solicitacao.id
+      ) {
 
-              <strong>
-                {{ registro.item.nome }}
-              </strong>
+        <div class="solicitacao-card">
+
+          <h3>
+            Solicitação #{{ solicitacao.id }}
+          </h3>
+
+          <p>
+            <strong>Aluno:</strong>
+            {{ solicitacao.aluno }}
+          </p>
+
+          <p>
+            <strong>Professor:</strong>
+            {{ solicitacao.professor }}
+          </p>
+
+          <p>
+            <strong>Finalidade:</strong>
+            {{ solicitacao.finalidade }}
+          </p>
+
+          <h4>Itens reservados</h4>
+
+          <ul>
+
+            @for (
+              item of solicitacao.itens;
+              track item.id
+            ) {
+
+              <li>{{ item.nome }}</li>
+
+            }
+
+          </ul>
+
+          <button
+            type="button"
+            class="retirar"
+            [disabled]="processando"
+            (click)="registrarRetirada(solicitacao.id)"
+          >
+            Registrar retirada
+          </button>
+
+        </div>
+
+      }
+
+    }
+
+    <!-- ================================== -->
+    <!-- EMPRÉSTIMOS ATIVOS -->
+    <!-- ================================== -->
+
+    <h2>
+      Empréstimos ativos
+      ({{ emprestimosAtivos.length }})
+    </h2>
+
+    @if (emprestimosAtivos.length === 0) {
+
+      <p>Nenhum empréstimo ativo.</p>
+
+    } @else {
+
+      @for (
+        emprestimo of emprestimosAtivos;
+        track emprestimo.id
+      ) {
+
+        <div class="emprestimo-card">
+
+          <h3>
+            Empréstimo #{{ emprestimo.id }}
+          </h3>
+
+          <p>
+            <strong>Solicitação:</strong>
+            #{{ emprestimo.solicitacaoId }}
+          </p>
+
+          <p>
+            <strong>Aluno:</strong>
+            {{ emprestimo.aluno }}
+          </p>
+
+          <p>
+            <strong>Professor:</strong>
+            {{ emprestimo.professor }}
+          </p>
+
+          <p>
+            <strong>Registrado por:</strong>
+            {{ emprestimo.registradoPor }}
+          </p>
+
+          <p>
+            <strong>Devolvidos:</strong>
+            {{ contarDevolvidos(emprestimo) }}
+            de {{ emprestimo.itens.length }}
+          </p>
+
+          <p>
+            <strong>Pendentes:</strong>
+            {{ contarPendentes(emprestimo) }}
+          </p>
+
+          @for (
+            registro of emprestimo.itens;
+            track registro.id
+          ) {
+
+            <div class="item-emprestimo">
+
+              <h4>{{ registro.item.nome }}</h4>
+
+              <p>
+                <strong>Retirada:</strong>
+
+                {{ registro.dataRetirada
+                  | date:'dd/MM/yyyy HH:mm' }}
+              </p>
 
               @if (registro.devolvido) {
 
-                <p>
-                  Devolvido
+                <p class="devolvido">
+                  Item devolvido
                 </p>
+
+                <p>
+                  <strong>Devolução:</strong>
+
+                  {{ registro.dataDevolucao
+                    | date:'dd/MM/yyyy HH:mm' }}
+                </p>
+
+                @if (registro.observacaoDevolucao) {
+
+                  <p>
+                    <strong>Observação:</strong>
+
+                    {{ registro.observacaoDevolucao }}
+                  </p>
+
+                }
 
               } @else {
 
+                <p class="pendente">
+                  Aguardando devolução
+                </p>
+
+                <button
+                  type="button"
+                  class="devolver"
+                  [disabled]="processando"
+                  (click)="devolverItem(
+                    emprestimo.id,
+                    registro.item.id
+                  )"
+                >
+                  Registrar devolução
+                </button>
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    }
+
+    <!-- ================================== -->
+    <!-- HISTÓRICO -->
+    <!-- ================================== -->
+
+    <h2>
+      Empréstimos finalizados
+      ({{ emprestimosFinalizados.length }})
+    </h2>
+
+    @if (emprestimosFinalizados.length === 0) {
+
+      <p>Nenhum empréstimo finalizado.</p>
+
+    } @else {
+
+      @for (
+        emprestimo of emprestimosFinalizados;
+        track emprestimo.id
+      ) {
+
+        <div class="emprestimo-card finalizado">
+
+          <h3>
+            Empréstimo #{{ emprestimo.id }}
+          </h3>
+
+          <p>
+            <strong>Solicitação:</strong>
+            #{{ emprestimo.solicitacaoId }}
+          </p>
+
+          <p>
+            <strong>Aluno:</strong>
+            {{ emprestimo.aluno }}
+          </p>
+
+          <p>
+            <strong>Professor:</strong>
+            {{ emprestimo.professor }}
+          </p>
+
+          <p>
+            <strong>Registrado por:</strong>
+            {{ emprestimo.registradoPor }}
+          </p>
+
+          <p class="devolvido">
+            Todos os itens foram devolvidos.
+          </p>
+
+          @for (
+            registro of emprestimo.itens;
+            track registro.id
+          ) {
+
+            <div class="item-emprestimo">
+
+              <h4>{{ registro.item.nome }}</h4>
+
+              <p>
+                <strong>Retirada:</strong>
+
+                {{ registro.dataRetirada
+                  | date:'dd/MM/yyyy HH:mm' }}
+              </p>
+
+              <p>
+                <strong>Devolução:</strong>
+
+                {{ registro.dataDevolucao
+                  | date:'dd/MM/yyyy HH:mm' }}
+              </p>
+
+              <p>
+                <strong>Devolução registrada por:</strong>
+
+                {{ registro.devolucaoRegistradaPor }}
+              </p>
+
+              @if (registro.observacaoDevolucao) {
+
                 <p>
-                  Emprestado
+                  <strong>Observação:</strong>
+
+                  {{ registro.observacaoDevolucao }}
                 </p>
 
               }
 
             </div>
 
-            @if (!registro.devolvido) {
+          }
 
-              <button
-                (click)="devolverItem(
-                  emprestimo.id,
-                  registro.item.id
-                )"
-              >
-                Registrar devolução
-              </button>
+        </div>
 
-            }
-
-          </div>
-
-        }
-
-      </article>
+      }
 
     }
 

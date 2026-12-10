@@ -1,6 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Item } from '../models/item';
 import { Solicitacao } from '../models/solicitacao';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
+
+import { API_URL } from '../config/api.config';
+import { USUARIOS_TESTE } from '../config/usuario-teste.config';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +17,10 @@ export class SolicitacaoService {
 
   private itensSelecionados: Item[] = this.carregarItens();
   private solicitacoes: Solicitacao[] = this.carregarSolicitacoes();
+
+  constructor(
+    private http: HttpClient
+  ) {}
 
   adicionarItem(item: Item): void {
     const jaExiste = this.itensSelecionados.some(
@@ -181,4 +190,104 @@ finalizarSolicitacao(id: number): void {
   }
 }
 
+// ==========================================
+// COMUNICAÇÃO COM A API
+// ==========================================
+
+criarSolicitacaoApi(
+    finalidade: string,
+    professorId: number
+): Observable<any> {
+
+    const dados = {
+        alunoId: USUARIOS_TESTE.alunoId,
+
+        professorId,
+
+        finalidade,
+
+        itens: this.listarItens().map(
+            item => item.id
+        )
+    };
+
+    return this.http.post(
+        `${API_URL}/solicitacoes`,
+        dados
+    ).pipe(
+        tap(() => this.limpar())
+    );
+}
+
+// ==========================================
+// CONSULTAS
+// ==========================================
+
+listarPorAlunoApi(): Observable<Solicitacao[]> {
+
+    return this.http.get<Solicitacao[]>(
+        `${API_URL}/solicitacoes/aluno/${USUARIOS_TESTE.alunoId}`
+    );
+}
+
+listarPorProfessorApi(): Observable<Solicitacao[]> {
+
+    return this.http.get<Solicitacao[]>(
+        `${API_URL}/solicitacoes/professor/${USUARIOS_TESTE.professorId}`
+    );
+}
+
+listarNuarteApi(): Observable<Solicitacao[]> {
+
+    return this.http.get<Solicitacao[]>(
+        `${API_URL}/solicitacoes/nuarte`
+    );
+}
+
+listarAprovadasApi(): Observable<Solicitacao[]> {
+
+    return this.http.get<Solicitacao[]>(
+        `${API_URL}/solicitacoes/aprovadas`
+    );
+}
+
+// ==========================================
+// AVALIAÇÃO DO PROFESSOR
+// ==========================================
+
+avaliarProfessorApi(
+    id: number,
+    decisao: 'DEFERIR' | 'INDEFERIR',
+    observacao: string = ''
+): Observable<any> {
+
+    return this.http.patch(
+        `${API_URL}/solicitacoes/${id}/professor`,
+        {
+            professorId: USUARIOS_TESTE.professorId,
+            decisao,
+            observacao
+        }
+    );
+}
+
+// ==========================================
+// AVALIAÇÃO DO NUARTE
+// ==========================================
+
+avaliarNuarteApi(
+    id: number,
+    decisao: 'APROVAR' | 'NEGAR',
+    observacao: string = ''
+): Observable<any> {
+
+    return this.http.patch(
+        `${API_URL}/solicitacoes/${id}/nuarte`,
+        {
+            usuarioId: USUARIOS_TESTE.bolsistaId,
+            decisao,
+            observacao
+        }
+    );
+}
 }

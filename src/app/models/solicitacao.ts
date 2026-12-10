@@ -1,22 +1,34 @@
 import { Item } from './item';
 
-export interface Solicitacao {
-  id: number;
-  itens: Item[];
-  finalidade: string;
-  professor: string;
-
-  status:
+export type StatusSolicitacao =
     | 'AGUARDANDO_PROFESSOR'
     | 'INDEFERIDA_PROFESSOR'
     | 'AGUARDANDO_NUARTE'
     | 'NEGADA_NUARTE'
     | 'APROVADA'
     | 'EMPRESTADA'
-    | 'FINALIZADA';
+    | 'FINALIZADA'
+    | 'CANCELADA';
 
-  dataSolicitacao: Date;
+export interface Solicitacao {
 
-  observacaoProfessor?: string;
-  observacaoNuarte?: string;
+    id: number;
+
+    alunoId?: number;
+    aluno?: string;
+
+    professorId?: number;
+    professor: string;
+
+    itens: Item[];
+
+    finalidade: string;
+
+    status: StatusSolicitacao;
+
+    dataSolicitacao: Date | string;
+
+    observacaoProfessor?: string | null;
+
+    observacaoNuarte?: string | null;
 }

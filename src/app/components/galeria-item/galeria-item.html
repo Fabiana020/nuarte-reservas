@@ -1,0 +1,90 @@
+
+<div class="galeria">
+
+    <div class="imagem-container">
+
+        <img
+            class="imagem-principal"
+            [src]="imagemAtual"
+            [alt]="'Fotografia de ' + nome"
+        >
+
+        @if (fotos.length > 1) {
+
+            <button
+                type="button"
+                class="navegacao anterior"
+                (click)="anterior()"
+                aria-label="Fotografia anterior"
+            >
+                &#10094;
+            </button>
+
+            <button
+                type="button"
+                class="navegacao proxima"
+                (click)="proxima()"
+                aria-label="Próxima fotografia"
+            >
+                &#10095;
+            </button>
+
+            <span class="contador" aria-live="polite">
+
+                {{ indiceAtual + 1 }}
+                / {{ fotos.length }}
+
+            </span>
+        }
+
+    </div>
+
+    @if (carregando) {
+
+        <small>Carregando fotografias...</small>
+    }
+
+    @if (erro) {
+
+        <p class="erro" role="alert">{{ erro }}</p>
+
+        <button
+            type="button"
+            (click)="carregarFotos()"
+        >
+            Tentar novamente
+        </button>
+    }
+
+    @if (fotos.length > 1) {
+
+        <div class="miniaturas">
+
+            @for (
+                foto of fotos;
+                track foto.id;
+                let i = $index
+            ) {
+
+                <button
+                    type="button"
+                    class="miniatura"
+                    [class.selecionada]="i === indiceAtual"
+                    [attr.aria-pressed]="i === indiceAtual"
+                    [attr.aria-label]="'Visualizar fotografia ' + (i + 1)"
+                    (click)="selecionarFoto(i)"
+                >
+
+                    <img
+                        [src]="foto.url"
+                        alt=""
+                        loading="lazy"
+                    >
+
+                </button>
+            }
+
+        </div>
+    }
+
+</div>

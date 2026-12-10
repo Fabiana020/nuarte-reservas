@@ -1,0 +1,111 @@
+
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.galeria {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.imagem-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 520px;
+    background: #f5f5f5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.imagem-principal {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.navegacao {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.anterior {
+    left: 10px;
+}
+
+.proxima {
+    right: 10px;
+}
+
+.contador {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.miniaturas {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px;
+}
+
+.miniatura {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 82px;
+    padding: 3px;
+    background: #fff;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.miniatura.selecionada {
+    border-color: #2563eb;
+}
+
+.miniatura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.erro {
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .miniatura {
+        flex-basis: 60px;
+        width: 60px;
+        height: 70px;
+    }
+}

@@ -1,0 +1,295 @@
+
+:host {
+    display: block;
+}
+
+.gerenciamento {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+.cabecalho {
+    margin-bottom: 28px;
+}
+
+.cabecalho h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    color: #222;
+}
+
+.cabecalho p {
+    color: #666;
+    margin: 0;
+}
+
+.painel {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.painel h2 {
+    font-size: 20px;
+    margin: 0 0 20px;
+    color: #222;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+    color: #222;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.botao {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.botao:hover {
+    opacity: 0.85;
+}
+
+.botao:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.principal {
+    background: #2563eb;
+    color: #fff;
+}
+
+.secundario {
+    background: #eee;
+    color: #333;
+}
+
+.perigo {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.reativar {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.lista-categorias {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.categoria {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.categoria-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.categoria-info h3 {
+    font-size: 17px;
+    color: #222;
+    margin: 0 0 6px;
+}
+
+.categoria-info p {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 10px;
+}
+
+.status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ativa {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.inativa {
+    background: #eee;
+    color: #555;
+}
+
+.mensagem {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.sucesso {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.erro {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+@media (max-width: 600px) {
+
+    .gerenciamento {
+        padding: 20px 12px;
+    }
+
+    .painel {
+        padding: 16px;
+    }
+
+    .categoria {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cabecalho h1 {
+        font-size: 24px;
+    }
+}
+
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.indicador strong {
+    font-size: 30px;
+    color: #222;
+}
+
+.indicador span {
+    font-size: 14px;
+    color: #666;
+}
+
+.campo select {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+    color: #222;
+}
+
+.bolsista {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.bolsista h3 {
+    font-size: 18px;
+    margin: 0;
+    color: #222;
+}
+
+.bolsista p {
+    font-size: 14px;
+    color: #555;
+    margin: 8px 0;
+}
+
+.bolsista button {
+    margin-top: 12px;
+}
+
+.linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.historico {
+    background: #f5f5f5;
+}
+
+@media (max-width: 600px) {
+
+    .indicadores {
+        gap: 8px;
+    }
+
+    .indicador {
+        padding: 12px;
+    }
+}
+

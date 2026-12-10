@@ -1,0 +1,216 @@
+
+<section class="central-notificacoes">
+
+    <header class="cabecalho">
+
+        <div>
+
+            <h1>Notificações</h1>
+
+            <p>
+                Acompanhe suas solicitações,
+                empréstimos e avisos de disponibilidade.
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="botao secundario"
+            (click)="carregarNotificacoes()"
+            [disabled]="carregando || processando"
+        >
+            Atualizar
+        </button>
+
+    </header>
+
+    @if (erro) {
+
+        <p class="erro" role="alert">
+            {{ erro }}
+        </p>
+    }
+
+    @if (carregando) {
+
+        <p>Carregando notificações...</p>
+
+    } @else if (erroListagem) {
+
+        <p class="erro" role="alert">
+            {{ erroListagem }}
+        </p>
+
+        <button
+            class="botao secundario"
+            (click)="carregarNotificacoes()"
+        >
+            Tentar novamente
+        </button>
+
+    } @else {
+
+        <div class="resumo">
+
+            <span aria-live="polite">
+
+                {{ naoLidas }}
+
+                {{ naoLidas === 1
+                    ? 'notificação não lida'
+                    : 'notificações não lidas'
+                }}
+
+            </span>
+
+            <button
+                type="button"
+                class="botao secundario"
+                (click)="marcarTodasComoLidas()"
+                [disabled]="
+                    processando ||
+                    naoLidas === 0
+                "
+            >
+                Marcar todas como lidas
+            </button>
+
+        </div>
+
+        <div class="filtros">
+
+            <button
+                type="button"
+                [class.selecionado]="filtro === 'TODAS'"
+                [attr.aria-pressed]="filtro === 'TODAS'"
+                (click)="alterarFiltro('TODAS')"
+            >
+                Todas
+            </button>
+
+            <button
+                type="button"
+                [class.selecionado]="filtro === 'NAO_LIDAS'"
+                [attr.aria-pressed]="filtro === 'NAO_LIDAS'"
+                (click)="alterarFiltro('NAO_LIDAS')"
+            >
+                Não lidas
+            </button>
+
+        </div>
+
+        @if (notificacoesFiltradas.length === 0) {
+
+            <div class="vazio">
+
+                <h2>
+
+                    {{
+                        filtro === 'NAO_LIDAS'
+
+                            ? 'Nenhuma notificação pendente'
+
+                            : 'Nenhuma notificação'
+                    }}
+
+                </h2>
+
+                <p>
+
+                    {{
+                        filtro === 'NAO_LIDAS'
+
+                            ? 'Você está em dia com seus avisos.'
+
+                            : 'Seus avisos aparecerão aqui.'
+                    }}
+
+                </p>
+
+            </div>
+        }
+
+        @for (
+            notificacao of notificacoesFiltradas;
+            track notificacao.id
+        ) {
+
+            <article
+                class="notificacao"
+                [class.nao-lida]="!notificacao.lida"
+            >
+
+                <div class="notificacao-cabecalho">
+
+                    <h2>{{ notificacao.titulo }}</h2>
+
+                    @if (!notificacao.lida) {
+
+                        <span class="indicador">
+                            Não lida
+                        </span>
+                    }
+
+                </div>
+
+                <p>
+                    {{ notificacao.mensagem }}
+                </p>
+
+                <small>
+
+                    {{
+                        notificacao.criadoEm
+                        | date:'dd/MM/yyyy HH:mm'
+                    }}
+
+                </small>
+
+                <div class="acoes">
+
+                    @if (
+                        notificacao.itemId &&
+                        notificacao.itemAtivo
+                    ) {
+
+                        <a
+                            class="botao secundario"
+                            [routerLink]="[
+                                '/item',
+                                notificacao.itemId
+                            ]"
+                        >
+                            Ver item
+                        </a>
+                    }
+
+                    @if (notificacao.solicitacaoId) {
+
+                        <a
+                            class="botao secundario"
+                            routerLink="/minhas-solicitacoes"
+                        >
+                            Minhas solicitações
+                        </a>
+                    }
+
+                    @if (!notificacao.lida) {
+
+                        <button
+                            type="button"
+                            class="botao principal"
+                            (click)="marcarComoLida(notificacao)"
+                            [disabled]="processando"
+                        >
+                            Marcar como lida
+                        </button>
+                    }
+
+                </div>
+
+            </article>
+        }
+    }
+
+</section>

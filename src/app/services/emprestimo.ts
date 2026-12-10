@@ -1,136 +1,73 @@
+
 import { Injectable } from '@angular/core';
 
-import { Emprestimo } from '../models/emprestimo';
-import { Solicitacao } from '../models/solicitacao';
+import { HttpClient } from '@angular/common/http';
 
-import { ItemService } from './item.service';
-import { SolicitacaoService } from './solicitacao.service';
+import { Observable } from 'rxjs';
+
+import { Emprestimo } from '../models/emprestimo';
+
+import { API_URL } from '../config/api.config';
+
+import {
+  USUARIOS_TESTE
+} from '../config/usuario-teste.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EmprestimoService {
 
-  private chave = 'emprestimos';
-
-  private emprestimos: Emprestimo[] =
-    this.carregarEmprestimos();
-
   constructor(
-    private itemService: ItemService,
-    private solicitacaoService: SolicitacaoService
+    private http: HttpClient
   ) {}
 
-  registrarRetirada(
-    solicitacao: Solicitacao
-  ): void {
+  // ==========================================
+  // LISTAR EMPRÉSTIMOS
+  // ==========================================
 
-    const jaExiste = this.emprestimos.some(
-      emprestimo =>
-        emprestimo.solicitacaoId === solicitacao.id
+  listarEmprestimos(): Observable<Emprestimo[]> {
+
+    return this.http.get<Emprestimo[]>(
+      `${API_URL}/emprestimos`
     );
-
-    if (jaExiste) {
-      return;
-    }
-
-    const emprestimo: Emprestimo = {
-
-      id: Date.now(),
-
-      solicitacaoId: solicitacao.id,
-
-      itens: solicitacao.itens.map(item => ({
-        item,
-        dataRetirada: new Date(),
-        devolvido: false
-      }))
-    };
-
-    this.emprestimos.push(emprestimo);
-
-    solicitacao.itens.forEach(item => {
-      this.itemService.alterarStatus(
-        item.id,
-        'EMPRESTADO'
-      );
-    });
-
-    this.solicitacaoService
-      .marcarComoEmprestada(solicitacao.id);
-
-    this.salvarEmprestimos();
   }
 
-  listarEmprestimos(): Emprestimo[] {
-    return this.emprestimos;
+  // ==========================================
+  // REGISTRAR RETIRADA
+  // ==========================================
+
+  registrarRetirada(
+    solicitacaoId: number
+  ): Observable<any> {
+
+    return this.http.post(
+      `${API_URL}/emprestimos`,
+      {
+        solicitacaoId,
+
+        usuarioId: USUARIOS_TESTE.bolsistaId
+      }
+    );
   }
+
+  // ==========================================
+  // REGISTRAR DEVOLUÇÃO
+  // ==========================================
 
   devolverItem(
     emprestimoId: number,
-    itemId: number
-  ): void {
+    itemId: number,
+    observacao: string = ''
+  ): Observable<any> {
 
-    const emprestimo = this.emprestimos.find(
-      emprestimo =>
-        emprestimo.id === emprestimoId
+    return this.http.patch(
+      `${API_URL}/emprestimos/${emprestimoId}/itens/${itemId}/devolver`,
+      {
+        usuarioId: USUARIOS_TESTE.bolsistaId,
+
+        observacao
+      }
     );
-
-    if (!emprestimo) {
-      return;
-    }
-
-    const itemEmprestimo =
-      emprestimo.itens.find(
-        registro =>
-          registro.item.id === itemId
-      );
-
-    if (!itemEmprestimo) {
-      return;
-    }
-
-    itemEmprestimo.devolvido = true;
-    itemEmprestimo.dataDevolucao = new Date();
-
-    this.itemService.alterarStatus(
-      itemId,
-      'DISPONIVEL'
-    );
-
-    const todosDevolvidos =
-      emprestimo.itens.every(
-        item => item.devolvido
-      );
-
-    if (todosDevolvidos) {
-
-      this.solicitacaoService
-        .finalizarSolicitacao(
-          emprestimo.solicitacaoId
-        );
-    }
-
-    this.salvarEmprestimos();
-  }
-
-  private salvarEmprestimos(): void {
-
-    localStorage.setItem(
-      this.chave,
-      JSON.stringify(this.emprestimos)
-    );
-  }
-
-  private carregarEmprestimos(): Emprestimo[] {
-
-    const dados =
-      localStorage.getItem(this.chave);
-
-    if (dados) {
-      return JSON.parse(dados);
-    }
-
-    return [];
   }
 }

@@ -1,34 +1,112 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SolicitacaoService } from '../../services/solicitacao.service';
 
 import { Item } from '../../models/item';
 import { ItemService } from '../../services/item.service';
+import {GaleriaItem} from '../../components/galeria-item/galeria-item';
+import {InteresseService} from '../../services/interesse.service';
 
 @Component({
   selector: 'app-detalhes-item',
-  imports: [RouterLink],
+  imports: [RouterLink, GaleriaItem],
   templateUrl: './detalhes-item.html',
   styleUrl: './detalhes-item.css'
 })
 export class DetalhesItem {
 
   item?: Item;
+  carregando = true;
+  erro = '';
 
   constructor(
     private route: ActivatedRoute,
     private itemService: ItemService,
-    private solicitacaoService: SolicitacaoService
+    private solicitacaoService: SolicitacaoService,
+    private interesseService: InteresseService,
+    
+    private cdr: ChangeDetectorRef
   ) {
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
-    this.item = this.itemService.buscarPorId(id);
+    this.itemService.buscarPorIdApi(id).subscribe({
+      next: (item) => {
+        this.item = item;
+        this.carregando = false;
+        
+        this.cdr.markForCheck();
+      },
+
+      error: (erro) => {
+        console.error('Erro ao buscar item:', erro);
+
+        this.erro = erro.status === 404
+          ? 'Item não encontrado.'
+          : 'Não foi possível carregar o item.';
+
+        this.carregando = false;
+        
+        this.cdr.markForCheck();
+      }
+    });
   }
 
   adicionarSolicitacao(): void {
   if (this.item && this.item.status === 'DISPONIVEL') {
     this.solicitacaoService.adicionarItem(this.item);
   }
+}
+
+
+interesseProcessando = false;
+
+mensagemInteresse = '';
+
+erroInteresse = '';
+
+registrarInteresse(): void {
+
+    if (
+        !this.item ||
+        this.interesseProcessando
+    ) {
+        return;
+    }
+
+    this.interesseProcessando = true;
+
+    this.mensagemInteresse = '';
+
+    this.erroInteresse = '';
+
+    this.interesseService
+        .adicionar(this.item.id)
+        .subscribe({
+
+            next: (resposta) => {
+
+                this.mensagemInteresse =
+                    resposta.mensagem ||
+                    'Interesse registrado com sucesso!';
+
+                this.interesseProcessando = false;
+
+                this.cdr.markForCheck();
+            },
+
+            error: (erro) => {
+
+                console.error(erro);
+
+                this.erroInteresse =
+                    erro.error?.mensagem ||
+                    'Não foi possível registrar o interesse.';
+
+                this.interesseProcessando = false;
+
+                this.cdr.markForCheck();
+            }
+        });
 }
 
 }

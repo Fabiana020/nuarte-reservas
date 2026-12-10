@@ -1,0 +1,704 @@
+
+<section class="gerenciamento">
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div>
+
+            <h1>Gerenciamento do acervo</h1>
+
+            <p>
+                Cadastre, edite e organize
+                os itens do NUARTE.
+            </p>
+
+        </div>
+
+        <a
+            routerLink="/nuarte/categorias"
+            class="botao secundario"
+        >
+            Gerenciar categorias
+        </a>
+
+    </header>
+
+    <!-- INDICADORES -->
+
+    <div class="indicadores">
+
+        <div class="indicador">
+
+            <strong>{{ totalAtivos }}</strong>
+
+            <span>Itens ativos</span>
+
+        </div>
+
+        <div class="indicador">
+
+            <strong>{{ totalDisponiveis }}</strong>
+
+            <span>Disponíveis</span>
+
+        </div>
+
+        <div class="indicador">
+
+            <strong>{{ totalManutencao }}</strong>
+
+            <span>Em manutenção</span>
+
+        </div>
+
+    </div>
+
+    <!-- MENSAGENS -->
+
+    @if (sucesso) {
+
+        <div class="mensagem sucesso" role="status">
+            {{ sucesso }}
+        </div>
+    }
+
+    @if (erro) {
+
+        <div class="mensagem erro" role="alert">
+            {{ erro }}
+        </div>
+    }
+
+    <!-- FORMULÁRIO -->
+
+    <div class="painel">
+
+        <h2>
+            {{
+                itemEditando === null
+
+                    ? 'Cadastrar novo item'
+
+                    : 'Editar item'
+            }}
+        </h2>
+
+        @if (!carregando && categoriasAtivas.length === 0) {
+
+            <div class="mensagem erro">
+
+                Nenhuma categoria ativa disponível.
+
+                <a routerLink="/nuarte/categorias">
+                    Gerenciar categorias
+                </a>
+
+            </div>
+        }
+
+        <form (ngSubmit)="salvar()">
+
+            <div class="campo">
+
+                <label for="nome">
+                    Nome do item
+                </label>
+
+                <input
+                    id="nome"
+                    name="nome"
+                    type="text"
+                    [(ngModel)]="nome"
+                    maxlength="150"
+                    placeholder="Ex.: Vestido vermelho"
+                    [disabled]="processando"
+                    required
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="categoria">
+                    Categoria
+                </label>
+
+                <select
+                    id="categoria"
+                    name="categoria"
+                    [(ngModel)]="categoriaId"
+                    [disabled]="processando || carregando"
+                    required
+                >
+
+                    <option [ngValue]="null">
+                        Selecione uma categoria
+                    </option>
+
+                    @for (
+                        categoria of categoriasAtivas;
+                        track categoria.id
+                    ) {
+
+                        <option [ngValue]="categoria.id">
+                            {{ categoria.nome }}
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="descricao">
+                    Descrição
+                </label>
+
+                <textarea
+                    id="descricao"
+                    name="descricao"
+                    [(ngModel)]="descricao"
+                    rows="4"
+                    placeholder="Descreva o item..."
+                    [disabled]="processando"
+                    required
+                ></textarea>
+
+            </div>
+
+            <div class="acoes">
+
+                <button
+                    type="submit"
+                    class="botao principal"
+                    [disabled]="
+                        processando ||
+                        carregando ||
+                        categoriasAtivas.length === 0
+                    "
+                >
+
+                    {{
+                        processando
+
+                            ? 'Processando...'
+
+                            : itemEditando === null
+
+                                ? 'Cadastrar item'
+
+                                : 'Salvar alterações'
+                    }}
+
+                </button>
+
+                @if (itemEditando !== null) {
+
+                    <button
+                        type="button"
+                        class="botao secundario"
+                        (click)="cancelarEdicao()"
+                        [disabled]="processando"
+                    >
+                        Cancelar
+                    </button>
+                }
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- LISTAGEM -->
+
+    <div class="painel">
+
+        <h2>Itens cadastrados</h2>
+
+        <!-- FILTROS -->
+
+        <div class="filtros">
+
+            <div class="campo">
+
+                <label for="pesquisa">
+                    Pesquisar
+                </label>
+
+                <input
+                    id="pesquisa"
+                    type="search"
+                    [(ngModel)]="pesquisa"
+                    placeholder="Nome ou descrição..."
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="filtroCategoria">
+                    Categoria
+                </label>
+
+                <select
+                    id="filtroCategoria"
+                    [(ngModel)]="filtroCategoria"
+                >
+
+                    <option [ngValue]="null">
+                        Todas
+                    </option>
+
+                    @for (
+                        categoria of categorias;
+                        track categoria.id
+                    ) {
+
+                        <option [ngValue]="categoria.id">
+                            {{ categoria.nome }}
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="filtroStatus">
+                    Status
+                </label>
+
+                <select
+                    id="filtroStatus"
+                    [(ngModel)]="filtroStatus"
+                >
+
+                    <option value="">Todos</option>
+
+                    <option value="DISPONIVEL">
+                        Disponível
+                    </option>
+
+                    <option value="RESERVADO">
+                        Reservado
+                    </option>
+
+                    <option value="EMPRESTADO">
+                        Emprestado
+                    </option>
+
+                    <option value="MANUTENCAO">
+                        Em manutenção
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="filtroSituacao">
+                    Situação
+                </label>
+
+                <select
+                    id="filtroSituacao"
+                    [(ngModel)]="filtroSituacao"
+                >
+
+                    <option value="">Todos</option>
+
+                    <option value="ATIVO">
+                        Ativos
+                    </option>
+
+                    <option value="INATIVO">
+                        Desativados
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="botao secundario"
+            (click)="limparFiltros()"
+        >
+            Limpar filtros
+        </button>
+
+        <!-- RESULTADOS -->
+
+        @if (carregando) {
+
+            <p>Carregando itens...</p>
+
+        } @else if (erroListagem) {
+
+            <div class="mensagem erro" role="alert">
+                {{ erroListagem }}
+            </div>
+
+            <button
+                class="botao secundario"
+                (click)="carregarDados()"
+            >
+                Tentar novamente
+            </button>
+
+        } @else if (itensFiltrados.length === 0) {
+
+            <p>Nenhum item encontrado.</p>
+
+        } @else {
+
+            <p class="quantidade">
+
+                {{ itensFiltrados.length }}
+                de {{ itens.length }} itens
+
+            </p>
+
+            <div class="lista-itens">
+
+                @for (
+                    item of itensFiltrados;
+                    track item.id
+                ) {
+
+                    <article
+                        class="item"
+                        [class.item-inativo]="!item.ativo"
+                    >
+
+                        <div class="item-conteudo">
+
+                            <img
+                                class="item-imagem"
+                                [src]="item.imagem"
+                                [alt]="item.nome"
+                                loading="lazy"
+                            >
+
+                            <div class="item-info">
+
+                                <h3>{{ item.nome }}</h3>
+
+                                <span class="categoria">
+                                    {{ item.categoria }}
+                                </span>
+
+                                <p>{{ item.descricao }}</p>
+
+                                <div class="status-lista">
+
+                                    <span
+                                        class="status"
+                                        [class.disponivel]="
+                                            item.status === 'DISPONIVEL'
+                                        "
+                                        [class.reservado]="
+                                            item.status === 'RESERVADO'
+                                        "
+                                        [class.emprestado]="
+                                            item.status === 'EMPRESTADO'
+                                        "
+                                        [class.manutencao]="
+                                            item.status === 'MANUTENCAO'
+                                        "
+                                    >
+                                        {{
+                                            formatarStatus(item.status)
+                                        }}
+                                    </span>
+
+                                    @if (!item.ativo) {
+
+                                        <span class="status inativo">
+                                            Desativado
+                                        </span>
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="acoes">
+
+                            <button
+                                class="botao secundario"
+                                (click)="iniciarEdicao(item)"
+                                [disabled]="processando"
+                            >
+                                Editar
+                            </button>
+
+                            <button
+                                class="botao principal"
+                                (click)="abrirFotos(item)"
+                                [disabled]="processando"
+                            >
+                                Fotografias
+                            </button>
+
+                            <button
+                                class="botao secundario"
+                                (click)="alterarManutencao(item)"
+                                [disabled]="
+                                    processando ||
+                                    itemEmUso(item) ||
+                                    !item.ativo
+                                "
+                            >
+
+                                {{
+                                    item.status === 'MANUTENCAO'
+
+                                        ? 'Retirar da manutenção'
+
+                                        : 'Colocar em manutenção'
+                                }}
+
+                            </button>
+
+                            <button
+                                class="botao"
+                                [class.perigo]="item.ativo"
+                                [class.reativar]="!item.ativo"
+                                (click)="alterarSituacao(item)"
+                                [disabled]="
+                                    processando ||
+                                    itemEmUso(item)
+                                "
+                            >
+
+                                {{
+                                    item.ativo
+
+                                        ? 'Desativar'
+
+                                        : 'Reativar'
+                                }}
+
+                            </button>
+
+                            <button
+                                class="botao perigo"
+                                (click)="excluirItem(item)"
+                                [disabled]="
+                                    processando ||
+                                    itemEmUso(item)
+                                "
+                            >
+                                Excluir
+                            </button>
+
+                        </div>
+
+                        @if (itemEmUso(item)) {
+
+                            <p class="aviso">
+
+                                Este item está em uso.
+                                Alterações de disponibilidade
+                                e exclusão estão bloqueadas.
+
+                            </p>
+                        }
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+<!-- GERENCIAMENTO DE FOTOGRAFIAS -->
+
+@if (itemFotos) {
+
+    <div class="modal-fundo">
+
+        <section
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-fotos"
+        >
+
+            <header class="modal-cabecalho">
+
+                <div>
+
+                    <h2 id="titulo-fotos">
+                        Fotografias
+                    </h2>
+
+                    <p>{{ itemFotos.nome }}</p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="botao secundario"
+                    (click)="fecharFotos()"
+                    [disabled]="
+                        processando ||
+                        carregandoFotos
+                    "
+                >
+                    Fechar
+                </button>
+
+            </header>
+
+            @if (sucessoFotos) {
+
+                <div class="mensagem sucesso" role="status">
+                    {{ sucessoFotos }}
+                </div>
+            }
+
+            @if (erroFotos) {
+
+                <div class="mensagem erro" role="alert">
+                    {{ erroFotos }}
+                </div>
+            }
+
+            <!-- UPLOAD -->
+
+            <div class="upload">
+
+                <label for="arquivoFoto">
+                    Adicionar fotografia
+                </label>
+
+                <input
+                    #inputFoto
+                    id="arquivoFoto"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    (change)="selecionarArquivo($event)"
+                    [disabled]="
+                        processando ||
+                        carregandoFotos
+                    "
+                >
+
+                <small>
+                    JPG, PNG ou WebP. Até 5 MB.
+                </small>
+
+                @if (arquivoSelecionado) {
+
+                    <p>
+                        Arquivo selecionado:
+                        {{ arquivoSelecionado.name }}
+                    </p>
+                }
+
+                <button
+                    class="botao principal"
+                    (click)="enviarFoto(inputFoto)"
+                    [disabled]="
+                        processando ||
+                        carregandoFotos ||
+                        !arquivoSelecionado
+                    "
+                >
+
+                    {{
+                        processando
+
+                            ? 'Processando...'
+
+                            : 'Enviar fotografia'
+                    }}
+
+                </button>
+
+            </div>
+
+            <!-- GALERIA -->
+
+            @if (carregandoFotos) {
+
+                <p>Carregando fotografias...</p>
+
+            } @else if (fotos.length === 0) {
+
+                <p>Nenhuma fotografia cadastrada.</p>
+
+            } @else {
+
+                <div class="galeria">
+
+                    @for (foto of fotos; track foto.id) {
+
+                        <article class="foto">
+
+                            <img
+                                [src]="foto.url"
+                                [alt]="'Fotografia de ' + itemFotos.nome"
+                            >
+
+                            @if (foto.principal) {
+
+                                <span class="status disponivel">
+                                    Fotografia principal
+                                </span>
+
+                            } @else {
+
+                                <button
+                                    class="botao secundario"
+                                    (click)="definirPrincipal(foto)"
+                                    [disabled]="processando"
+                                >
+                                    Definir como principal
+                                </button>
+                            }
+
+                            <button
+                                class="botao perigo"
+                                (click)="excluirFoto(foto)"
+                                [disabled]="processando"
+                            >
+                                Excluir fotografia
+                            </button>
+
+                        </article>
+                    }
+
+                </div>
+            }
+
+            @if (erroFotos && !carregandoFotos) {
+
+                <button
+                    class="botao secundario"
+                    (click)="carregarFotos()"
+                    [disabled]="processando"
+                >
+                    Atualizar fotografias
+                </button>
+            }
+
+        </section>
+
+    </div>
+}

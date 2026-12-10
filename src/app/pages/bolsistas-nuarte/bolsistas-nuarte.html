@@ -1,0 +1,239 @@
+
+<section class="gerenciamento">
+
+    <header class="cabecalho">
+
+        <h1>Gerenciamento de bolsistas</h1>
+
+        <p>
+            Gerencie os vínculos e as permissões
+            da equipe do NUARTE.
+        </p>
+
+    </header>
+
+    @if (sucesso) {
+
+        <div class="mensagem sucesso" role="status">
+            {{ sucesso }}
+        </div>
+    }
+
+    @if (erro) {
+
+        <div class="mensagem erro" role="alert">
+            {{ erro }}
+        </div>
+    }
+
+    @if (carregando) {
+
+        <p>Carregando bolsistas...</p>
+
+    } @else if (erroListagem) {
+
+        <div class="mensagem erro" role="alert">
+            {{ erroListagem }}
+        </div>
+
+        <button
+            class="botao secundario"
+            (click)="carregarDados()"
+        >
+            Tentar novamente
+        </button>
+
+    } @else {
+
+        <div class="indicadores">
+
+            <div class="indicador">
+                <strong>{{ ativos.length }}</strong>
+                <span>Vínculos ativos</span>
+            </div>
+
+            <div class="indicador">
+                <strong>{{ encerrados.length }}</strong>
+                <span>Vínculos encerrados</span>
+            </div>
+
+        </div>
+
+        <div class="painel">
+
+            <h2>Adicionar bolsista</h2>
+
+            @if (elegiveis.length === 0) {
+
+                <p>Nenhum aluno elegível encontrado.</p>
+
+            } @else {
+
+                <form (ngSubmit)="adicionar()">
+
+                    <div class="campo">
+
+                        <label for="aluno">
+                            Selecione um aluno
+                        </label>
+
+                        <select
+                            id="aluno"
+                            name="aluno"
+                            [(ngModel)]="alunoSelecionado"
+                            [disabled]="processando"
+                            required
+                        >
+
+                            <option [ngValue]="null">
+                                Selecione...
+                            </option>
+
+                            @for (
+                                aluno of elegiveis;
+                                track aluno.id
+                            ) {
+
+                                <option [ngValue]="aluno.id">
+
+                                    {{ aluno.nome }}
+                                    — {{ aluno.matricula }}
+
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="botao principal"
+                        [disabled]="
+                            processando ||
+                            alunoSelecionado === null
+                        "
+                    >
+                        Adicionar bolsista
+                    </button>
+
+                </form>
+            }
+
+        </div>
+
+        <div class="painel">
+
+            <h2>Bolsistas ativos</h2>
+
+            @if (ativos.length === 0) {
+
+                <p>Nenhum vínculo ativo.</p>
+            }
+
+            @for (
+                bolsista of ativos;
+                track bolsista.id
+            ) {
+
+                <article class="bolsista">
+
+                    <div class="linha">
+
+                        <h3>{{ bolsista.nome }}</h3>
+
+                        <span class="status ativa">
+                            Vínculo ativo
+                        </span>
+
+                    </div>
+
+                    <p>Matrícula: {{ bolsista.matricula }}</p>
+
+                    <p>E-mail: {{ bolsista.email }}</p>
+
+                    <p>
+                        Adicionado por:
+                        {{ bolsista.adicionadoPor || 'Não informado' }}
+                    </p>
+
+                    <p>
+                        Desde:
+                        {{ bolsista.adicionadoEm | date:'dd/MM/yyyy HH:mm' }}
+                    </p>
+
+                    @if (!bolsista.usuarioAtivo) {
+
+                        <p class="mensagem erro">
+                            A conta deste usuário está desativada.
+                        </p>
+                    }
+
+                    <button
+                        class="botao perigo"
+                        (click)="encerrar(bolsista)"
+                        [disabled]="processando"
+                    >
+                        Encerrar vínculo
+                    </button>
+
+                </article>
+            }
+
+        </div>
+
+        <div class="painel">
+
+            <h2>Histórico de vínculos</h2>
+
+            @if (encerrados.length === 0) {
+
+                <p>Nenhum vínculo encerrado.</p>
+            }
+
+            @for (
+                bolsista of encerrados;
+                track bolsista.id
+            ) {
+
+                <article class="bolsista historico">
+
+                    <div class="linha">
+
+                        <h3>{{ bolsista.nome }}</h3>
+
+                        <span class="status inativa">
+                            Encerrado
+                        </span>
+
+                    </div>
+
+                    <p>Matrícula: {{ bolsista.matricula }}</p>
+
+                    <p>
+                        Adicionado por:
+                        {{ bolsista.adicionadoPor || 'Não informado' }}
+                    </p>
+
+                    <p>
+                        Início:
+                        {{ bolsista.adicionadoEm | date:'dd/MM/yyyy HH:mm' }}
+                    </p>
+
+                    <p>
+                        Encerrado por:
+                        {{ bolsista.encerradoPor || 'Não informado' }}
+                    </p>
+
+                    <p>
+                        Encerramento:
+                        {{ bolsista.encerradoEm | date:'dd/MM/yyyy HH:mm' }}
+                    </p>
+
+                </article>
+            }
+
+        </div>
+    }
+
+</section>
