@@ -104,9 +104,7 @@ async function executar(
 
 async function listar(req, res) {
 
-    const usuarioId = Number(
-        req.query.usuarioId
-    );
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,
@@ -162,9 +160,7 @@ async function listar(req, res) {
 
 async function contarNaoLidas(req, res) {
 
-    const usuarioId = Number(
-        req.query.usuarioId
-    );
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,
@@ -196,9 +192,7 @@ async function marcarComoLida(req, res) {
         req.params.id
     );
 
-    const {
-        usuarioId
-    } = req.body || {};
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,
@@ -266,9 +260,7 @@ async function marcarComoLida(req, res) {
 
 async function marcarTodasComoLidas(req, res) {
 
-    const {
-        usuarioId
-    } = req.body || {};
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,

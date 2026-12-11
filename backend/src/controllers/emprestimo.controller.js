@@ -59,10 +59,11 @@ async function rollbackSeguro(client) {
 
 async function registrarRetirada(req, res) {
 
+    const usuarioId = req.usuario.id;
+
     const {
-        solicitacaoId,
-        usuarioId
-    } = req.body ?? {};
+        solicitacaoId
+    } = req.body;
 
     if (
         !idValido(solicitacaoId) ||
@@ -443,10 +444,11 @@ async function devolverItem(req, res) {
     const itemId =
         Number(req.params.itemId);
 
+    const usuarioId = req.usuario.id;
+
     const {
-        usuarioId,
         observacao
-    } = req.body ?? {};
+    } = req.body;
 
     if (
         !idValido(emprestimoId) ||

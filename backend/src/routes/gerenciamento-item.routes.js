@@ -3,8 +3,16 @@ const express = require('express');
 
 const router = express.Router();
 
-const controller = require(
-    '../controllers/gerenciamento-item.controller'
+const controller = require('../controllers/gerenciamento-item.controller');
+
+const {
+    autenticar,
+    autorizar
+} = require('../middlewares/auth.middleware');
+
+router.use(
+    autenticar,
+    autorizar('BOLSISTA', 'RESPONSAVEL')
 );
 
 // Listar todos os itens

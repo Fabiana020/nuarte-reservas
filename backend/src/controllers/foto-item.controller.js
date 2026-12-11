@@ -49,6 +49,7 @@ function falhar(status, mensagem) {
 // VERIFICAR PERMISSÃO
 // ==========================================
 
+
 async function verificarPermissao(
     client,
     usuarioId
@@ -303,9 +304,7 @@ async function listarGerenciamento(req, res) {
 
     const itemId = Number(req.params.itemId);
 
-    const usuarioId = Number(
-        req.query.usuarioId
-    );
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,
@@ -341,9 +340,7 @@ async function adicionar(req, res) {
 
     const itemId = Number(req.params.itemId);
 
-    const usuarioId = Number(
-        req.body.usuarioId
-    );
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,
@@ -493,9 +490,7 @@ async function definirPrincipal(req, res) {
 
     const fotoId = Number(req.params.fotoId);
 
-    const {
-        usuarioId
-    } = req.body || {};
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,
@@ -577,9 +572,7 @@ async function excluir(req, res) {
 
     const fotoId = Number(req.params.fotoId);
 
-    const {
-        usuarioId
-    } = req.body || {};
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,

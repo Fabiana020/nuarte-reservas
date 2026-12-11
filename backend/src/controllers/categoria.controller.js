@@ -92,7 +92,7 @@ async function listar(req, res) {
 
 async function listarTodas(req, res) {
 
-    const usuarioId = Number(req.query.usuarioId);
+    const usuarioId = req.usuario.id;
 
     if (!idValido(usuarioId)) {
 
@@ -200,8 +200,9 @@ async function listarTodas(req, res) {
 
 async function criar(req, res) {
 
+    const usuarioId = req.usuario.id;
+
     const {
-        usuarioId,
         nome,
         descricao
     } = req.body;
@@ -318,8 +319,9 @@ async function editar(req, res) {
 
     const id = Number(req.params.id);
 
+    const usuarioId = req.usuario.id;
+
     const {
-        usuarioId,
         nome,
         descricao
     } = req.body;
@@ -451,8 +453,9 @@ async function alterarSituacao(req, res) {
 
     const id = Number(req.params.id);
 
+    const usuarioId = req.usuario.id;
+
     const {
-        usuarioId,
         ativo
     } = req.body;
 

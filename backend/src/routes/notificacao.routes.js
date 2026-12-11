@@ -7,6 +7,12 @@ const controller = require(
     '../controllers/notificacao.controller'
 );
 
+const {
+    autenticar
+} = require('../middlewares/auth.middleware');
+
+router.use(autenticar);
+
 router.get(
     '/',
     controller.listar

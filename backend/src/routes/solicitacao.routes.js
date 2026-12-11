@@ -1,52 +1,79 @@
+
 const express = require('express');
 
-const solicitacaoController = require(
+const router = express.Router();
+
+const controller = require(
     '../controllers/solicitacao.controller'
 );
 
-const router = express.Router();
+const {
+    autenticar,
+    autorizar
+} = require('../middlewares/auth.middleware');
+
+const {
+    somenteProprioUsuario
+} = require('../middlewares/identidade.middleware');
+
+router.use(autenticar);
 
 // Criar solicitação
 
 router.post(
     '/',
-    solicitacaoController.criar
+    autorizar('ALUNO'),
+    controller.criar
 );
 
-// Consultar solicitações
+// Solicitações do próprio aluno
 
 router.get(
     '/aluno/:id',
-    solicitacaoController.listarPorAluno
+    autorizar('ALUNO'),
+    somenteProprioUsuario('id'),
+    controller.listarPorAluno
 );
+
+// Solicitações do próprio professor
 
 router.get(
     '/professor/:id',
-    solicitacaoController.listarPorProfessor
+    autorizar('PROFESSOR'),
+    somenteProprioUsuario('id'),
+    controller.listarPorProfessor
 );
+
+// Solicitações aguardando avaliação do NUARTE
 
 router.get(
     '/nuarte',
-    solicitacaoController.listarNuarte
+    autorizar('BOLSISTA', 'RESPONSAVEL'),
+    controller.listarNuarte
+);
+
+// Solicitações aprovadas
+
+router.get(
+    '/aprovadas',
+    autorizar('BOLSISTA', 'RESPONSAVEL'),
+    controller.listarAprovadas
 );
 
 // Avaliação do professor
 
 router.patch(
     '/:id/professor',
-    solicitacaoController.avaliarProfessor
+    autorizar('PROFESSOR'),
+    controller.avaliarProfessor
 );
 
 // Avaliação do NUARTE
 
 router.patch(
     '/:id/nuarte',
-    solicitacaoController.avaliarNuarte
-);
-
-router.get(
-    '/aprovadas',
-    solicitacaoController.listarAprovadas
+    autorizar('BOLSISTA', 'RESPONSAVEL'),
+    controller.avaliarNuarte
 );
 
 module.exports = router;

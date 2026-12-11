@@ -1,44 +1,57 @@
+
 const express = require('express');
 
 const router = express.Router();
 
-const categoriaController = require(
+const controller = require(
     '../controllers/categoria.controller'
 );
 
-// Listar categorias ativas
+const {
+    autenticar,
+    autorizar
+} = require('../middlewares/auth.middleware');
+
+const equipeNuarte = autorizar(
+    'BOLSISTA',
+    'RESPONSAVEL'
+);
+
+// Rota pública
 
 router.get(
     '/',
-    categoriaController.listar
+    controller.listar
 );
 
-// Listar todas as categorias
+// Rotas administrativas
 
 router.get(
     '/gerenciamento',
-    categoriaController.listarTodas
+    autenticar,
+    equipeNuarte,
+    controller.listarTodas
 );
-
-// Cadastrar categoria
 
 router.post(
     '/',
-    categoriaController.criar
+    autenticar,
+    equipeNuarte,
+    controller.criar
 );
-
-// Editar categoria
 
 router.put(
     '/:id',
-    categoriaController.editar
+    autenticar,
+    equipeNuarte,
+    controller.editar
 );
-
-// Ativar ou desativar categoria
 
 router.patch(
     '/:id/situacao',
-    categoriaController.alterarSituacao
+    autenticar,
+    equipeNuarte,
+    controller.alterarSituacao
 );
 
 module.exports = router;

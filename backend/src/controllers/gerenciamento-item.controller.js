@@ -287,7 +287,7 @@ function verificarItemEmUso(item) {
 
 async function listar(req, res) {
 
-    const usuarioId = Number(req.query.usuarioId);
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,
@@ -338,8 +338,9 @@ async function listar(req, res) {
 
 async function criar(req, res) {
 
+    const usuarioId = req.usuario.id;
+
     const {
-        usuarioId,
         categoriaId,
         nome,
         descricao
@@ -407,8 +408,9 @@ async function editar(req, res) {
 
     const id = Number(req.params.id);
 
+    const usuarioId = req.usuario.id;
+
     const {
-        usuarioId,
         categoriaId,
         nome,
         descricao
@@ -473,8 +475,9 @@ async function alterarStatus(req, res) {
 
     const id = Number(req.params.id);
 
+    const usuarioId = req.usuario.id;
+    
     const {
-        usuarioId,
         status
     } = req.body || {};
 
@@ -545,8 +548,9 @@ async function alterarSituacao(req, res) {
 
     const id = Number(req.params.id);
 
+    const usuarioId = req.usuario.id;
+
     const {
-        usuarioId,
         ativo
     } = req.body || {};
 
@@ -616,9 +620,7 @@ async function excluir(req, res) {
 
     const id = Number(req.params.id);
 
-    const {
-        usuarioId
-    } = req.body || {};
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,

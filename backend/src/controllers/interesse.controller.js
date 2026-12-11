@@ -116,9 +116,7 @@ async function executar(
 
 async function listar(req, res) {
 
-    const usuarioId = Number(
-        req.query.usuarioId
-    );
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,
@@ -196,10 +194,8 @@ async function listar(req, res) {
 
 async function adicionar(req, res) {
 
-    const {
-        usuarioId,
-        itemId
-    } = req.body || {};
+    const usuarioId = req.usuario.id;
+    const { itemId } = req.body || {};
 
     return executar(
         res,
@@ -289,9 +285,7 @@ async function cancelar(req, res) {
         req.params.id
     );
 
-    const {
-        usuarioId
-    } = req.body || {};
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,

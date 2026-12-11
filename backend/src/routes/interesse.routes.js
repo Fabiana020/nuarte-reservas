@@ -7,6 +7,10 @@ const controller = require(
     '../controllers/interesse.controller'
 );
 
+const { autenticar, autorizar } = require('../middlewares/auth.middleware');
+
+router.use(autenticar, autorizar('ALUNO'));
+
 router.get(
     '/',
     controller.listar

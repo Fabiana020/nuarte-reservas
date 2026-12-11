@@ -151,9 +151,7 @@ async function executar(
 
 async function listar(req, res) {
 
-    const responsavelId = Number(
-        req.query.usuarioId
-    );
+    const responsavelId = req.usuario.id;
 
     return executar(
         res,
@@ -220,9 +218,7 @@ async function listar(req, res) {
 
 async function listarElegiveis(req, res) {
 
-    const responsavelId = Number(
-        req.query.usuarioId
-    );
+    const responsavelId = req.usuario.id;
 
     return executar(
         res,
@@ -273,10 +269,8 @@ async function listarElegiveis(req, res) {
 
 async function adicionar(req, res) {
 
-    const {
-        usuarioId,
-        alunoId
-    } = req.body || {};
+    const usuarioId = req.usuario.id;
+    const { alunoId } = req.body || {};
 
     return executar(
         res,
@@ -393,9 +387,7 @@ async function encerrar(req, res) {
 
     const vinculoId = Number(req.params.id);
 
-    const {
-        usuarioId
-    } = req.body || {};
+    const usuarioId = req.usuario.id;
 
     return executar(
         res,

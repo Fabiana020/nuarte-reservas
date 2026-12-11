@@ -1,10 +1,18 @@
 const express = require('express');
 
-const emprestimoController = require(
-    '../controllers/emprestimo.controller'
-);
+const emprestimoController = require('../controllers/emprestimo.controller');
+
+const {
+    autenticar,
+    autorizar
+} = require('../middlewares/auth.middleware');
 
 const router = express.Router();
+
+router.use(
+    autenticar,
+    autorizar('BOLSISTA', 'RESPONSAVEL')
+);
 
 // Listar empréstimos
 

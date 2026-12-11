@@ -3,6 +3,16 @@ const express = require('express');
 
 const router = express.Router();
 
+const {
+    autenticar,
+    autorizar
+} = require('../middlewares/auth.middleware');
+
+const equipeNuarte = autorizar(
+    'BOLSISTA',
+    'RESPONSAVEL'
+);
+
 const controller = require(
     '../controllers/foto-item.controller'
 );
@@ -22,6 +32,7 @@ router.get(
 
 router.get(
     '/:itemId/fotos/gerenciamento',
+    autenticar, equipeNuarte,
     controller.listarGerenciamento
 );
 
@@ -29,6 +40,7 @@ router.get(
 
 router.post(
     '/:itemId/fotos',
+    autenticar, equipeNuarte,
     receberFoto,
     controller.adicionar
 );
@@ -37,6 +49,7 @@ router.post(
 
 router.patch(
     '/:itemId/fotos/:fotoId/principal',
+    autenticar, equipeNuarte,
     controller.definirPrincipal
 );
 
@@ -44,6 +57,7 @@ router.patch(
 
 router.delete(
     '/:itemId/fotos/:fotoId',
+    autenticar, equipeNuarte,
     controller.excluir
 );
 

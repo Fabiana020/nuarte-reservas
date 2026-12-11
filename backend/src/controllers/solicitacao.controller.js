@@ -13,8 +13,9 @@ function idValido(id) {
 
 async function criar(req, res) {
 
+    const alunoId = req.usuario.id;
+
     const {
-        alunoId,
         professorId,
         finalidade,
         itens
@@ -225,7 +226,7 @@ const consultaBase = `
 
 async function listarPorAluno(req, res) {
 
-    const alunoId = Number(req.params.id);
+    const alunoId = req.usuario.id;
 
     if (!idValido(alunoId)) {
         return res.status(400).json({
@@ -261,7 +262,7 @@ async function listarPorAluno(req, res) {
 
 async function listarPorProfessor(req, res) {
 
-    const professorId = Number(req.params.id);
+    const professorId = req.usuario.id;
 
     if (!idValido(professorId)) {
         return res.status(400).json({
@@ -329,8 +330,9 @@ async function avaliarProfessor(req, res) {
 
     const solicitacaoId = Number(req.params.id);
 
+    const professorId = req.usuario.id;
+
     const {
-        professorId,
         decisao,
         observacao
     } = req.body;
@@ -456,11 +458,12 @@ async function avaliarNuarte(req, res) {
 
     const solicitacaoId = Number(req.params.id);
 
+    const usuarioId = req.usuario.id;
+
     const {
-        usuarioId,
         decisao,
         observacao
-    } = req.body ?? {};
+    } = req.body;
 
     // Validar IDs
 
