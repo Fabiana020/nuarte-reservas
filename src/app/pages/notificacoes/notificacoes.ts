@@ -1,6 +1,7 @@
+import { AuthService } from '../../services/auth.service';
 
 import {
-    Component,
+    Component, inject,
     ChangeDetectorRef
 } from '@angular/core';
 
@@ -30,6 +31,7 @@ import {
     styleUrl: './notificacoes.css'
 })
 export class Notificacoes {
+    auth = inject(AuthService);
 
     notificacoes: Notificacao[] = [];
 

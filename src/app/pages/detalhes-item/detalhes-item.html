@@ -70,6 +70,7 @@
       </div>
 
       <div class="acoes">
+ @if (auth.temPapel('ALUNO')) {
 
         @if (item.status === 'DISPONIVEL') {
 
@@ -116,6 +117,7 @@
 
         }
 
+ } @else if (!auth.usuario()) { <a routerLink="/login">Entre para solicitar itens</a> }
       </div>
 
     </div>

@@ -12,10 +12,6 @@ import {
 
 import { API_URL } from '../config/api.config';
 
-import {
-    USUARIOS_TESTE
-} from '../config/usuario-teste.config';
-
 @Injectable({
     providedIn: 'root'
 })
@@ -24,9 +20,6 @@ export class GerenciamentoItemService {
     private url =
         `${API_URL}/gerenciamento/itens`;
 
-    private usuarioId =
-        USUARIOS_TESTE.bolsistaId;
-
     constructor(
         private http: HttpClient
     ) {}
@@ -34,12 +27,7 @@ export class GerenciamentoItemService {
     listar(): Observable<ItemGerenciamento[]> {
 
         return this.http.get<ItemGerenciamento[]>(
-            this.url,
-            {
-                params: {
-                    usuarioId: this.usuarioId
-                }
-            }
+            this.url
         );
     }
 
@@ -48,7 +36,7 @@ export class GerenciamentoItemService {
         return this.http.post(
             this.url,
             {
-                usuarioId: this.usuarioId,
+                
                 ...dados
             }
         );
@@ -62,7 +50,7 @@ export class GerenciamentoItemService {
         return this.http.put(
             `${this.url}/${id}`,
             {
-                usuarioId: this.usuarioId,
+                
                 ...dados
             }
         );
@@ -76,7 +64,7 @@ export class GerenciamentoItemService {
         return this.http.patch(
             `${this.url}/${id}/status`,
             {
-                usuarioId: this.usuarioId,
+                
                 status
             }
         );
@@ -90,7 +78,7 @@ export class GerenciamentoItemService {
         return this.http.patch(
             `${this.url}/${id}/situacao`,
             {
-                usuarioId: this.usuarioId,
+                
                 ativo
             }
         );
@@ -102,8 +90,7 @@ export class GerenciamentoItemService {
             `${this.url}/${id}`,
             {
                 body: {
-                    usuarioId: this.usuarioId
-                }
+                    }
             }
         );
     }

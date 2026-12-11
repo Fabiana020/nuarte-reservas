@@ -1,1 +1,5 @@
-<p>login works!</p>
+<section class="painel"><h1>Entrar no NUARTE</h1><p>Acesso local de demonstração</p>
+<form (ngSubmit)="entrar()"><label for="matricula">Matrícula</label><input id="matricula" name="matricula" [(ngModel)]="matricula" autocomplete="username" required maxlength="30">
+<label for="senha">Senha</label><input id="senha" name="senha" type="password" [(ngModel)]="senha" autocomplete="current-password" required>
+@if (erro()) { <p role="alert">{{ erro() }}</p> }
+<button [disabled]="enviando() || !matricula.trim() || !senha">{{ enviando() ? 'Entrando...' : 'Entrar' }}</button></form></section>

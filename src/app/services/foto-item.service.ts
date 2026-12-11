@@ -9,17 +9,10 @@ import { FotoItem } from '../models/foto-item';
 
 import { API_URL } from '../config/api.config';
 
-import {
-    USUARIOS_TESTE
-} from '../config/usuario-teste.config';
-
 @Injectable({
     providedIn: 'root'
 })
 export class FotoItemService {
-
-    private usuarioId =
-        USUARIOS_TESTE.bolsistaId;
 
     constructor(
         private http: HttpClient
@@ -46,12 +39,7 @@ export class FotoItemService {
     ): Observable<FotoItem[]> {
 
         return this.http.get<FotoItem[]>(
-            `${this.url(itemId)}/gerenciamento`,
-            {
-                params: {
-                    usuarioId: this.usuarioId
-                }
-            }
+            `${this.url(itemId)}/gerenciamento`
         );
     }
 
@@ -63,11 +51,6 @@ export class FotoItemService {
     ): Observable<any> {
 
         const formulario = new FormData();
-
-        formulario.append(
-            'usuarioId',
-            String(this.usuarioId)
-        );
 
         formulario.append(
             'foto',
@@ -90,8 +73,7 @@ export class FotoItemService {
         return this.http.patch(
             `${this.url(itemId)}/${fotoId}/principal`,
             {
-                usuarioId: this.usuarioId
-            }
+                }
         );
     }
 
@@ -106,8 +88,7 @@ export class FotoItemService {
             `${this.url(itemId)}/${fotoId}`,
             {
                 body: {
-                    usuarioId: this.usuarioId
-                }
+                    }
             }
         );
     }

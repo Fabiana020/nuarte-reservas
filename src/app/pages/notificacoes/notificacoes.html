@@ -189,9 +189,9 @@
 
                         <a
                             class="botao secundario"
-                            routerLink="/minhas-solicitacoes"
+                            [routerLink]="auth.temPapel('ALUNO') ? '/minhas-solicitacoes' : auth.temPapel('PROFESSOR') ? '/professor/solicitacoes' : '/nuarte/solicitacoes'"
                         >
-                            Minhas solicitações
+                            Ver solicitações
                         </a>
                     }
 

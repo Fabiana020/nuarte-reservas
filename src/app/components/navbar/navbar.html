@@ -1,31 +1,10 @@
-<header class="navbar">
-
-  <a routerLink="/catalogo" class="logo">
-    NUARTE
-  </a>
-
-  <nav>
-    <a routerLink="/catalogo">
-      Catálogo
-    </a>
-
-    <a routerLink="/minhas-solicitacoes">
-      Minhas solicitações
-    </a>
-
-    <a routerLink="/meus-interesses">
-      Meus interesses
-    </a>
-
-    <a routerLink="/perfil">
-      Perfil
-    </a>
-
-    <app-sino-notificacoes></app-sino-notificacoes>
-
-    <a routerLink="/solicitacao/nova">
-    Solicitação
-    </a>
-  </nav>
-
-</header>
+<header class="navbar"><a routerLink="/catalogo" class="logo">NUARTE</a><nav>
+<a routerLink="/catalogo">Catálogo</a>
+@if (auth.usuario(); as usuario) {
+ @if (auth.temPapel('ALUNO')) { <a routerLink="/minhas-solicitacoes">Minhas solicitações</a><a routerLink="/solicitacao/nova">Solicitação</a><a routerLink="/meus-interesses">Meus interesses</a> }
+ @if (auth.temPapel('PROFESSOR')) { <a routerLink="/professor/solicitacoes">Avaliar solicitações</a> }
+ @if (auth.temPapel('BOLSISTA','RESPONSAVEL')) { <a routerLink="/nuarte/solicitacoes">Solicitações NUARTE</a><a routerLink="/nuarte/emprestimos">Empréstimos</a><a routerLink="/nuarte/itens">Itens</a><a routerLink="/nuarte/categorias">Categorias</a> }
+ @if (auth.temPapel('RESPONSAVEL')) { <a routerLink="/nuarte/bolsistas">Bolsistas</a> }
+ <app-sino-notificacoes></app-sino-notificacoes><a routerLink="/perfil">{{ usuario.nome }} — Perfil</a><button type="button" (click)="auth.sair()">Sair</button>
+} @else { <a routerLink="/login">Entrar</a> }
+</nav></header>

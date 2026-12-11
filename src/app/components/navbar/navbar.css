@@ -28,3 +28,4 @@ nav a {
 nav a:hover {
   text-decoration: underline;
 }
+.navbar,nav{flex-wrap:wrap;align-items:center;gap:14px}nav button{cursor:pointer;padding:8px 12px}

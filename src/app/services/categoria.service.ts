@@ -9,10 +9,6 @@ import { Categoria } from '../models/categoria';
 
 import { API_URL } from '../config/api.config';
 
-import {
-    USUARIOS_TESTE
-} from '../config/usuario-teste.config';
-
 @Injectable({
     providedIn: 'root'
 })
@@ -38,13 +34,7 @@ export class CategoriaService {
     listarGerenciamento(): Observable<Categoria[]> {
 
         return this.http.get<Categoria[]>(
-            `${this.url}/gerenciamento`,
-            {
-                params: {
-                    usuarioId:
-                        USUARIOS_TESTE.bolsistaId
-                }
-            }
+            `${this.url}/gerenciamento`
         );
     }
 
@@ -58,8 +48,7 @@ export class CategoriaService {
         return this.http.post(
             this.url,
             {
-                usuarioId:
-                    USUARIOS_TESTE.bolsistaId,
+                
 
                 nome,
                 descricao
@@ -78,8 +67,7 @@ export class CategoriaService {
         return this.http.put(
             `${this.url}/${id}`,
             {
-                usuarioId:
-                    USUARIOS_TESTE.bolsistaId,
+                
 
                 nome,
                 descricao
@@ -97,8 +85,7 @@ export class CategoriaService {
         return this.http.patch(
             `${this.url}/${id}/situacao`,
             {
-                usuarioId:
-                    USUARIOS_TESTE.bolsistaId,
+                
 
                 ativo
             }

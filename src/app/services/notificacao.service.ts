@@ -1,3 +1,4 @@
+import { AuthService } from './auth.service';
 
 import { Injectable } from '@angular/core';
 
@@ -13,19 +14,12 @@ import { Notificacao } from '../models/notificacao';
 
 import { API_URL } from '../config/api.config';
 
-import {
-    USUARIOS_TESTE
-} from '../config/usuario-teste.config';
-
 @Injectable({
     providedIn: 'root'
 })
 export class NotificacaoService {
 
     private url = `${API_URL}/notificacoes`;
-
-    private usuarioId =
-        USUARIOS_TESTE.alunoId;
 
     private contador =
         new BehaviorSubject<number>(0);
@@ -34,35 +28,26 @@ export class NotificacaoService {
         this.contador.asObservable();
 
     constructor(
-        private http: HttpClient
-    ) {}
+        private http: HttpClient, private auth: AuthService
+    ) { this.auth.sessaoAlterada.subscribe(() => this.contador.next(0)); }
 
     listar(): Observable<Notificacao[]> {
 
         return this.http.get<Notificacao[]>(
-            this.url,
-            {
-                params: {
-                    usuarioId: this.usuarioId
-                }
-            }
+            this.url
         );
     }
 
     contarNaoLidas(): Observable<{ total: number }> {
 
+        const token = this.auth.token;
         return this.http.get<{ total: number }>(
-            `${this.url}/nao-lidas`,
-            {
-                params: {
-                    usuarioId: this.usuarioId
-                }
-            }
+            `${this.url}/nao-lidas`
         ).pipe(
 
             tap(resposta => {
 
-                this.contador.next(
+                if (token && token === this.auth.token) this.contador.next(
                     resposta.total
                 );
             })
@@ -90,8 +75,7 @@ export class NotificacaoService {
             `${this.url}/${id}/ler`,
 
             {
-                usuarioId: this.usuarioId
-            }
+                }
 
         ).pipe(
 
@@ -109,8 +93,7 @@ export class NotificacaoService {
             `${this.url}/ler-todas`,
 
             {
-                usuarioId: this.usuarioId
-            }
+                }
 
         ).pipe(
 

@@ -12,19 +12,12 @@ import {
 
 import { API_URL } from '../config/api.config';
 
-import {
-    USUARIOS_TESTE
-} from '../config/usuario-teste.config';
-
 @Injectable({
     providedIn: 'root'
 })
 export class BolsistaService {
 
     private url = `${API_URL}/bolsistas`;
-
-    private usuarioId =
-        USUARIOS_TESTE.responsavelId;
 
     constructor(
         private http: HttpClient
@@ -33,24 +26,14 @@ export class BolsistaService {
     listar(): Observable<Bolsista[]> {
 
         return this.http.get<Bolsista[]>(
-            this.url,
-            {
-                params: {
-                    usuarioId: this.usuarioId
-                }
-            }
+            this.url
         );
     }
 
     listarElegiveis(): Observable<AlunoElegivel[]> {
 
         return this.http.get<AlunoElegivel[]>(
-            `${this.url}/elegiveis`,
-            {
-                params: {
-                    usuarioId: this.usuarioId
-                }
-            }
+            `${this.url}/elegiveis`
         );
     }
 
@@ -59,7 +42,7 @@ export class BolsistaService {
         return this.http.post(
             this.url,
             {
-                usuarioId: this.usuarioId,
+                
                 alunoId
             }
         );
@@ -70,8 +53,7 @@ export class BolsistaService {
         return this.http.patch(
             `${this.url}/${vinculoId}/encerrar`,
             {
-                usuarioId: this.usuarioId
-            }
+                }
         );
     }
 }

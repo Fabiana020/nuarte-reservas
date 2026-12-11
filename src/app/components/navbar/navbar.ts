@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AuthService } from '../../services/auth.service';
 import { RouterLink } from '@angular/router';
 import { SinoNotificacoes } from '../sino-notificacoes/sino-notificacoes';
 
@@ -9,5 +10,6 @@ import { SinoNotificacoes } from '../sino-notificacoes/sino-notificacoes';
   styleUrl: './navbar.css'
 })
 export class Navbar {
+  auth = inject(AuthService);
 
 }

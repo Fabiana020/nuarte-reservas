@@ -1,4 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { AuthService } from '../../services/auth.service';
+import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SolicitacaoService } from '../../services/solicitacao.service';
 
@@ -14,6 +15,7 @@ import {InteresseService} from '../../services/interesse.service';
   styleUrl: './detalhes-item.css'
 })
 export class DetalhesItem {
+  auth = inject(AuthService);
 
   item?: Item;
   carregando = true;
@@ -52,7 +54,7 @@ export class DetalhesItem {
   }
 
   adicionarSolicitacao(): void {
-  if (this.item && this.item.status === 'DISPONIVEL') {
+  if (this.auth.temPapel('ALUNO') && this.item && this.item.status === 'DISPONIVEL') {
     this.solicitacaoService.adicionarItem(this.item);
   }
 }
@@ -67,7 +69,7 @@ erroInteresse = '';
 registrarInteresse(): void {
 
     if (
-        !this.item ||
+        !this.auth.temPapel('ALUNO') || !this.item ||
         this.interesseProcessando
     ) {
         return;

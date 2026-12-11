@@ -1,3 +1,4 @@
+import { authGuard } from './auth/auth.guard';
 import { Routes } from '@angular/router';
 
 import { Login } from './pages/login/login';
@@ -35,47 +36,67 @@ export const routes: Routes = [
   },
   {
     path: 'solicitacao/nova',
-    component: NovaSolicitacao
+    component: NovaSolicitacao,
+    canActivate: [authGuard],
+    data: { papeis: ['ALUNO'] }
   },
   {
     path: 'minhas-solicitacoes',
-    component: MinhasSolicitacoes
+    component: MinhasSolicitacoes,
+    canActivate: [authGuard],
+    data: { papeis: ['ALUNO'] }
   },
   {
     path: 'perfil',
-    component: Perfil
+    component: Perfil,
+    canActivate: [authGuard]
   },
   {
     path: 'professor/solicitacoes',
-    component: SolicitacoesProfessor
+    component: SolicitacoesProfessor,
+    canActivate: [authGuard],
+    data: { papeis: ['PROFESSOR'] }
   },
   {
     path: 'nuarte/solicitacoes',
-    component: SolicitacoesNuarte
+    component: SolicitacoesNuarte,
+    canActivate: [authGuard],
+    data: { papeis: ['BOLSISTA', 'RESPONSAVEL'] }
   },
   {
     path: 'nuarte/emprestimos',
-    component: EmprestimosNuarte
+    component: EmprestimosNuarte,
+    canActivate: [authGuard],
+    data: { papeis: ['BOLSISTA', 'RESPONSAVEL'] }
   },
     {
     path: 'nuarte/categorias',
-    component: CategoriasNuarte
+    component: CategoriasNuarte,
+    canActivate: [authGuard],
+    data: { papeis: ['BOLSISTA', 'RESPONSAVEL'] }
   },
   {
     path: 'nuarte/itens',
-    component: ItensNuarte
+    component: ItensNuarte,
+    canActivate: [authGuard],
+    data: { papeis: ['BOLSISTA', 'RESPONSAVEL'] }
   },
   {
     path: 'nuarte/bolsistas',
-    component: BolsistasNuarte
+    component: BolsistasNuarte,
+    canActivate: [authGuard],
+    data: { papeis: ['RESPONSAVEL'] }
   },
   {
     path: 'meus-interesses',
-    component: MeusInteresses
+    component: MeusInteresses,
+    canActivate: [authGuard],
+    data: { papeis: ['ALUNO'] }
   },
   {
     path: 'notificacoes',
-    component: Notificacoes
+    component: Notificacoes,
+    canActivate: [authGuard]
   },
   {
     path: '**',
