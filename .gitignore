@@ -42,3 +42,13 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Segredos e pacotes locais
+.env
+.env.*
+!.env.example
+*.zip
+*.dump
+*.backup
+/backend/node_modules/
+/backend/uploads/

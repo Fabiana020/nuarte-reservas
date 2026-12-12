@@ -2,15 +2,9 @@
 const fs = require('fs/promises');
 const path = require('path');
 
-const pastaUploads = path.resolve(
-    __dirname,
-    '../../uploads'
-);
+const { pastaUploads, URL_PUBLICA } = require('../config/armazenamento');
 
-const URL_PUBLICA = (
-    process.env.URL_PUBLICA ||
-    'http://localhost:3000'
-).replace(/\/+$/, '');
+
 
 async function excluirArquivoLocal(url) {
 
