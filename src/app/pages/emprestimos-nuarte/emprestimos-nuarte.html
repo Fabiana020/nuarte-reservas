@@ -30,7 +30,7 @@
             <article class="card">
               <header class="card-topo">
                 <div>
-                  <span class="numero">Solicitação #{{ solicitacao.id }}</span>
+                  <span class="numero">Solicitação #{{ solicitacao.id.toString().padStart(4, '0') }}</span>
                   <h3>{{ solicitacao.aluno }}</h3>
                 </div>
                 <span class="status aguardando">Aguardando retirada</span>
@@ -76,7 +76,7 @@
             <article class="card">
               <header class="card-topo">
                 <div>
-                  <span class="numero">Empréstimo #{{ emprestimo.id }} · Solicitação #{{ emprestimo.solicitacaoId }}</span>
+                  <span class="numero">Empréstimo #{{ emprestimo.id }} · Solicitação #{{ emprestimo.solicitacaoId.toString().padStart(4, '0') }}</span>
                   <h3>{{ emprestimo.aluno }}</h3>
                 </div>
                 <span class="status ativo">Em andamento</span>
@@ -143,7 +143,7 @@
             <details class="card historico">
               <summary class="card-topo">
                 <div>
-                  <span class="numero">Empréstimo #{{ emprestimo.id }} · Solicitação #{{ emprestimo.solicitacaoId }}</span>
+                  <span class="numero">Empréstimo #{{ emprestimo.id }} · Solicitação #{{ emprestimo.solicitacaoId.toString().padStart(4, '0') }}</span>
                   <h3>{{ emprestimo.aluno }}</h3>
                   <p class="historico-descricao">{{ emprestimo.itens.length }} de {{ emprestimo.itens.length }} devolvidos</p>
                 </div>

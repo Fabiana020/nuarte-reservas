@@ -31,7 +31,7 @@
 
     <div class="lista">
 
-      @for (solicitacao of solicitacoes; track solicitacao.id; let i = $index) {
+      @for (solicitacao of solicitacoes; track solicitacao.id) {
 
         <article class="solicitacao-card">
 
@@ -39,7 +39,7 @@
 
             <div>
               <span class="numero">
-                Solicitação #{{ (i + 1).toString().padStart(4, '0') }}
+                Solicitação #{{ solicitacao.id.toString().padStart(4, '0') }}
               </span>
 
               <h2>
