@@ -1,154 +1,107 @@
-
 <section class="solicitacoes-nuarte">
-
-  <h1>Solicitações para avaliação do NUARTE</h1>
-
-  <p>
-    Avalie as solicitações deferidas
-    pelos professores responsáveis.
-  </p>
+  <header class="topo">
+    <div>
+      <h1>Solicitações para avaliação do NUARTE</h1>
+      <p>Avalie as solicitações deferidas pelos professores responsáveis.</p>
+    </div>
+    @if (!carregando && !erro) {
+      <span class="contador">{{ solicitacoes.length }} {{ solicitacoes.length === 1 ? 'pendente' : 'pendentes' }}</span>
+    }
+  </header>
 
   @if (erro) {
-
-    <p class="erro" role="alert">
-      {{ erro }}
-    </p>
-
-    <button
-      type="button"
-      [disabled]="carregando || avaliando"
-      (click)="carregarSolicitacoes()"
-    >
-      Atualizar solicitações
-    </button>
-
+    <div class="erro" role="alert">
+      <p>{{ erro }}</p>
+      <button type="button" class="atualizar"
+        [disabled]="carregando || avaliando"
+        (click)="carregarSolicitacoes()">Atualizar solicitações</button>
+    </div>
   }
 
   @if (carregando) {
-
-    <p>Carregando solicitações...</p>
-
+    <div class="vazio" role="status">
+      <p>Carregando solicitações...</p>
+    </div>
   } @else if (solicitacoes.length === 0) {
-
     @if (!erro) {
-
-      <p>Nenhuma solicitação pendente.</p>
-
+      <div class="vazio">
+        <h2>Nenhuma solicitação pendente</h2>
+        <p>As solicitações deferidas pelos professores aparecerão aqui.</p>
+      </div>
     }
-
   } @else {
-
     <div class="solicitacoes">
+      @for (solicitacao of solicitacoes; track solicitacao.id) {
+        <article class="solicitacao-card">
+          <header class="cabecalho">
+            <div>
+              <span class="numero">Solicitação #{{ solicitacao.id }}</span>
+              <h2>{{ solicitacao.aluno }}</h2>
+            </div>
+            <span class="status">Aguardando análise do NUARTE</span>
+          </header>
 
-      @for (
-        solicitacao of solicitacoes;
-        track solicitacao.id
-      ) {
-
-        <div class="solicitacao-card">
-
-          <h2>
-            Solicitação #{{ solicitacao.id }}
-          </h2>
-
-          <p>
-            <strong>Aluno:</strong>
-            {{ solicitacao.aluno }}
-          </p>
-
-          <p>
-            <strong>Professor responsável:</strong>
-            {{ solicitacao.professor }}
-          </p>
-
-          <p>
-            <strong>Data:</strong>
-
-            {{ solicitacao.dataSolicitacao
-              | date:'dd/MM/yyyy HH:mm' }}
-          </p>
-
-          <p>
-            <strong>Finalidade:</strong>
-            {{ solicitacao.finalidade }}
-          </p>
-
-          <p>
-            <strong>Avaliação do professor:</strong>
-            Deferida
-          </p>
-
-          @if (solicitacao.observacaoProfessor) {
-
+          <div class="dados">
             <p>
-              <strong>Observação do professor:</strong>
-
-              {{ solicitacao.observacaoProfessor }}
+              <strong>Professor responsável</strong>
+              {{ solicitacao.professor }}
             </p>
-
-          }
-
-          <h3>Itens solicitados</h3>
-
-          <ul>
-
-            @for (
-              item of solicitacao.itens;
-              track item.id
-            ) {
-
-              <li>
-
-                {{ item.nome }}
-
-                @if (item.status === 'DISPONIVEL') {
-
-                  <span class="disponivel">
-                    — Disponível
-                  </span>
-
-                } @else {
-
-                  <span class="indisponivel">
-                    — Indisponível
-                  </span>
-
-                }
-
-              </li>
-
+            <p>
+              <strong>Data da solicitação</strong>
+              {{ solicitacao.dataSolicitacao | date:'dd/MM/yyyy HH:mm' }}
+            </p>
+            <p>
+              <strong>Avaliação do professor</strong>
+              <span class="status deferida">Deferida</span>
+            </p>
+            <p class="finalidade">
+              <strong>Finalidade da solicitação</strong>
+              <span>{{ solicitacao.finalidade }}</span>
+            </p>
+            @if (solicitacao.observacaoProfessor) {
+              <p class="observacao">
+                <strong>Observação do professor</strong>
+                {{ solicitacao.observacaoProfessor }}
+              </p>
             }
-
-          </ul>
-
-          <div class="acoes">
-
-            <button
-              type="button"
-              class="aprovar"
-              [disabled]="avaliando"
-              (click)="aprovar(solicitacao.id)"
-            >
-              Aprovar
-            </button>
-
-            <button
-              type="button"
-              class="negar"
-              [disabled]="avaliando"
-              (click)="negar(solicitacao.id)"
-            >
-              Negar
-            </button>
-
           </div>
 
-        </div>
+          <section class="itens">
+            <div class="itens-topo">
+              <h3>Itens solicitados</h3>
+              <span class="contador">{{ solicitacao.itens.length }} {{ solicitacao.itens.length === 1 ? 'item' : 'itens' }}</span>
+            </div>
+            <div class="itens-grid">
+              @for (item of solicitacao.itens; track item.id) {
+                <div class="item">
+                  <img [src]="item.imagem" [alt]="item.nome" loading="lazy">
+                  <div>
+                    <strong>{{ item.nome }}</strong>
+                    <p>{{ item.categoria }}</p>
+                    @if (item.status === 'DISPONIVEL') {
+                      <span class="status disponibilidade disponivel">Disponível</span>
+                    } @else {
+                      <span class="status disponibilidade indisponivel">Indisponível</span>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
 
+          <footer class="rodape">
+            <p>Ao aprovar, os itens serão reservados automaticamente.</p>
+            <div class="acoes">
+              <button type="button" class="negar"
+                [disabled]="avaliando"
+                (click)="negar(solicitacao.id)">Negar</button>
+              <button type="button" class="aprovar"
+                [disabled]="avaliando"
+                (click)="aprovar(solicitacao.id)">Aprovar</button>
+            </div>
+          </footer>
+        </article>
       }
-
     </div>
-
   }
-
 </section>

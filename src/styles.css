@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --texto: #20242b;
+  --texto-secundario: #626975;
+  --fundo: #f7f8fa;
+  --superficie: #fff;
+  --borda: #dce1e8;
+  --primario: #1d4ed8;
+  --primario-hover: #1e40af;
+  --verde: #166534;
+  --vermelho: #b91c1c;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 0; min-height: 100vh; line-height: 1.5; }
+button, input, select, textarea { font: inherit; }
+button:not(:disabled) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+a { color: var(--primario); }
+:where(a,button,input,select,textarea,summary):focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+img { max-width: 100%; }

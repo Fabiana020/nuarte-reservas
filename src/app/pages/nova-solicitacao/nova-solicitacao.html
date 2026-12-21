@@ -1,141 +1,99 @@
-
 <section class="nova-solicitacao">
-
+  <header class="cabecalho">
+    <a routerLink="/catalogo" class="voltar">← Voltar ao catálogo</a>
     <h1>Nova solicitação</h1>
+    <p>Confira os itens selecionados e informe os dados da solicitação.</p>
+  </header>
 
-    <p>
-        Confira os itens selecionados e informe
-        os dados da solicitação.
-    </p>
-
-    @if (itens.length === 0) {
-
-        <p>Nenhum item selecionado.</p>
-
-    } @else {
-
-        <div class="itens">
-
-            @for (item of itens; track item.id) {
-
-                <div class="item">
-
-                    <img
-                        [src]="item.imagem"
-                        [alt]="item.nome"
-                    >
-
-                    <div class="item-info">
-
-                        <h3>{{ item.nome }}</h3>
-
-                        <p>{{ item.categoria }}</p>
-
-                    </div>
-
-                    <button
-                        type="button"
-                        [disabled]="enviando"
-                        (click)="removerItem(item.id)"
-                    >
-                        Remover
-                    </button>
-
-                </div>
-            }
-
+  @if (itens.length === 0) {
+    <div class="vazio">
+      <h2>Nenhum item selecionado</h2>
+      <p>Escolha os itens do acervo que você deseja solicitar.</p>
+      <a routerLink="/catalogo" class="botao-principal">Explorar catálogo</a>
+    </div>
+  } @else {
+    <div class="conteudo">
+      <section class="painel" aria-labelledby="titulo-itens">
+        <div class="painel-topo">
+          <h2 id="titulo-itens">Itens selecionados</h2>
+          <span class="contador">{{ itens.length }} {{ itens.length === 1 ? 'item' : 'itens' }}</span>
         </div>
 
-        <form (ngSubmit)="enviarSolicitacao()">
-
-            <label for="finalidade">
-                Finalidade da solicitação
-            </label>
-
-            <textarea
-                id="finalidade"
-                name="finalidade"
-                [(ngModel)]="finalidade"
+        <div class="itens">
+          @for (item of itens; track item.id) {
+            <div class="item">
+              <img [src]="item.imagem" [alt]="item.nome">
+              <div class="item-info">
+                <h3>{{ item.nome }}</h3>
+                <p>{{ item.categoria }}</p>
+              </div>
+              <button
+                class="remover"
+                type="button"
                 [disabled]="enviando"
-                placeholder="Descreva como os itens serão utilizados."
-                required
+                [attr.aria-label]="'Remover ' + item.nome"
+                (click)="removerItem(item.id)"
+              >Remover</button>
+            </div>
+          }
+        </div>
+        <a routerLink="/catalogo" class="mais-itens">+ Adicionar mais itens</a>
+      </section>
+
+      <section class="painel" aria-labelledby="titulo-dados">
+        <div class="painel-topo">
+          <h2 id="titulo-dados">Dados da solicitação</h2>
+        </div>
+        <form (ngSubmit)="enviarSolicitacao()">
+          <div class="campo">
+            <label for="finalidade">Finalidade da solicitação</label>
+            <textarea
+              id="finalidade"
+              name="finalidade"
+              [(ngModel)]="finalidade"
+              [disabled]="enviando"
+              placeholder="Descreva como os itens serão utilizados."
+              required
             ></textarea>
+          </div>
 
-            <label for="professor">
-                Professor responsável
-            </label>
-
+          <div class="campo">
+            <label for="professor">Professor responsável</label>
             @if (carregandoProfessores) {
-
-                <p>Carregando professores...</p>
-
+              <p role="status" class="aviso">Carregando professores...</p>
             } @else if (erroProfessores) {
-
-                <p class="erro">
-                    {{ erroProfessores }}
-                </p>
-
-                <button
-                    type="button"
-                    (click)="carregarProfessores()"
-                >
-                    Tentar novamente
-                </button>
-
+              <p class="erro" role="alert">{{ erroProfessores }}</p>
+              <button class="tentar" type="button" (click)="carregarProfessores()">Tentar novamente</button>
             } @else {
-
-                <select
-                    id="professor"
-                    name="professor"
-                    [(ngModel)]="professorSelecionado"
-                    [disabled]="enviando"
-                    required
-                >
-
-                    <option [ngValue]="null">
-                        Selecione um professor
-                    </option>
-
-                    @for (
-                        professor of professores;
-                        track professor.id
-                    ) {
-
-                        <option [ngValue]="professor.id">
-
-                            {{ professor.nome }}
-
-                        </option>
-                    }
-
-                </select>
+              <select
+                id="professor"
+                name="professor"
+                [(ngModel)]="professorSelecionado"
+                [disabled]="enviando"
+                required
+              >
+                <option [ngValue]="null">Selecione um professor</option>
+                @for (professor of professores; track professor.id) {
+                  <option [ngValue]="professor.id">{{ professor.nome }}</option>
+                }
+              </select>
             }
+          </div>
 
-            @if (erro) {
+          @if (erro) {
+            <p class="erro" role="alert">{{ erro }}</p>
+          }
 
-                <p class="erro" role="alert">
-                    {{ erro }}
-                </p>
-            }
-
+          <div class="rodape">
+            <p>A solicitação será encaminhada ao professor responsável para avaliação.</p>
             <button
-                type="submit"
-                [disabled]="
-                    enviando ||
-                    carregandoProfessores ||
-                    !!erroProfessores ||
-                    professores.length === 0
-                "
-            >
-
-                {{ enviando
-                    ? 'Enviando...'
-                    : 'Enviar solicitação'
-                }}
-
-            </button>
-
+              class="botao-principal"
+              type="submit"
+              [disabled]="enviando || carregandoProfessores || !!erroProfessores || professores.length === 0"
+            >{{ enviando ? 'Enviando...' : 'Enviar solicitação' }}</button>
+          </div>
         </form>
-    }
-
+      </section>
+    </div>
+  }
 </section>

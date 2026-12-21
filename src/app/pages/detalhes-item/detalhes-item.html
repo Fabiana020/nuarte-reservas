@@ -74,16 +74,30 @@
 
         @if (item.status === 'DISPONIVEL') {
 
-            <button class="botao-principal"
+          <button
+            type="button"
+            class="botao-principal"
+            [class.adicionado]="itemAdicionado"
+            [disabled]="itemAdicionado"
             (click)="adicionarSolicitacao()"
-            >Adicionar à solicitação
-            </button>
+          >
+            {{ itemAdicionado ? '✓ Adicionado à solicitação' : 'Adicionar à solicitação' }}
+          </button>
+
+          <div class="feedback-solicitacao" role="status">
+            @if (itemAdicionado) {
+              <a routerLink="/solicitacao/nova" class="ver-solicitacao">
+                Ver minha solicitação →
+              </a>
+            }
+          </div>
 
         } @else {
 
           
 <button
     type="button"
+    class="botao-secundario"
     (click)="registrarInteresse()"
     [disabled]="interesseProcessando"
 >

@@ -53,6 +53,12 @@ export class DetalhesItem {
     });
   }
 
+  get itemAdicionado(): boolean {
+    const id = this.item?.id;
+    return id !== undefined &&
+      this.solicitacaoService.listarItens().some(item => item.id === id);
+  }
+
   adicionarSolicitacao(): void {
   if (this.auth.temPapel('ALUNO') && this.item && this.item.status === 'DISPONIVEL') {
     this.solicitacaoService.adicionarItem(this.item);

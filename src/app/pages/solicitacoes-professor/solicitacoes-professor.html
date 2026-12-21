@@ -1,121 +1,92 @@
-
 <section class="solicitacoes-professor">
-
-  <h1>Solicitações para avaliação</h1>
-
-  <p>
-    Avalie as solicitações encaminhadas
-    pelos alunos.
-  </p>
+  <header class="topo">
+    <div>
+      <h1>Solicitações para avaliação</h1>
+      <p>Avalie as solicitações encaminhadas pelos alunos.</p>
+    </div>
+    @if (!carregando && !erro) {
+      <span class="contador">{{ solicitacoes.length }} {{ solicitacoes.length === 1 ? 'pendente' : 'pendentes' }}</span>
+    }
+  </header>
 
   @if (erro) {
-
-    <p class="erro" role="alert">
-      {{ erro }}
-    </p>
-
-    <button
-      type="button"
-      [disabled]="carregando || avaliando"
-      (click)="carregarSolicitacoes()"
-    >
-      Atualizar solicitações
-    </button>
-
+    <div class="erro" role="alert">
+      <p>{{ erro }}</p>
+      <button type="button" class="atualizar"
+        [disabled]="carregando || avaliando"
+        (click)="carregarSolicitacoes()">Atualizar solicitações</button>
+    </div>
   }
 
   @if (carregando) {
-
-    <p>Carregando solicitações...</p>
-
+    <div class="vazio" role="status">
+      <p>Carregando solicitações...</p>
+    </div>
   } @else if (solicitacoes.length === 0) {
-
     @if (!erro) {
-
-      <p>Nenhuma solicitação pendente.</p>
-
+      <div class="vazio">
+        <h2>Nenhuma solicitação pendente</h2>
+        <p>As novas solicitações encaminhadas a você aparecerão aqui.</p>
+      </div>
     }
-
   } @else {
-
     <div class="solicitacoes">
+      @for (solicitacao of solicitacoes; track solicitacao.id) {
+        <article class="solicitacao-card">
+          <header class="cabecalho">
+            <div>
+              <span class="numero">Solicitação #{{ solicitacao.id }}</span>
+              <h2>{{ solicitacao.aluno }}</h2>
+            </div>
+            <span class="status">Aguardando avaliação</span>
+          </header>
 
-      @for (
-        solicitacao of solicitacoes;
-        track solicitacao.id
-      ) {
-
-        <div class="solicitacao-card">
-
-          <h2>
-            Solicitação #{{ solicitacao.id }}
-          </h2>
-
-          <p>
-            <strong>Aluno:</strong>
-            {{ solicitacao.aluno }}
-          </p>
-
-          <p>
-            <strong>Professor:</strong>
-            {{ solicitacao.professor }}
-          </p>
-
-          <p>
-            <strong>Data:</strong>
-
-            {{ solicitacao.dataSolicitacao
-              | date:'dd/MM/yyyy HH:mm' }}
-          </p>
-
-          <p>
-            <strong>Finalidade:</strong>
-            {{ solicitacao.finalidade }}
-          </p>
-
-          <h3>Itens solicitados</h3>
-
-          <ul>
-
-            @for (
-              item of solicitacao.itens;
-              track item.id
-            ) {
-
-              <li>{{ item.nome }}</li>
-
-            }
-
-          </ul>
-
-          <div class="acoes">
-
-            <button
-              type="button"
-              class="deferir"
-              [disabled]="avaliando"
-              (click)="deferir(solicitacao.id)"
-            >
-              Deferir
-            </button>
-
-            <button
-              type="button"
-              class="indeferir"
-              [disabled]="avaliando"
-              (click)="indeferir(solicitacao.id)"
-            >
-              Indeferir
-            </button>
-
+          <div class="dados">
+            <p>
+              <strong>Professor responsável</strong>
+              {{ solicitacao.professor }}
+            </p>
+            <p>
+              <strong>Data da solicitação</strong>
+              {{ solicitacao.dataSolicitacao | date:'dd/MM/yyyy HH:mm' }}
+            </p>
+            <p class="finalidade">
+              <strong>Finalidade da solicitação</strong>
+              <span>{{ solicitacao.finalidade }}</span>
+            </p>
           </div>
 
-        </div>
+          <section class="itens">
+            <div class="itens-topo">
+              <h3>Itens solicitados</h3>
+              <span class="contador">{{ solicitacao.itens.length }} {{ solicitacao.itens.length === 1 ? 'item' : 'itens' }}</span>
+            </div>
+            <div class="itens-grid">
+              @for (item of solicitacao.itens; track item.id) {
+                <div class="item">
+                  <img [src]="item.imagem" [alt]="item.nome" loading="lazy">
+                  <div>
+                    <strong>{{ item.nome }}</strong>
+                    <p>{{ item.categoria }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
 
+          <footer class="rodape">
+            <p>Ao deferir, a solicitação será encaminhada ao NUARTE para análise.</p>
+            <div class="acoes">
+              <button type="button" class="indeferir"
+                [disabled]="avaliando"
+                (click)="indeferir(solicitacao.id)">Indeferir</button>
+              <button type="button" class="deferir"
+                [disabled]="avaliando"
+                (click)="deferir(solicitacao.id)">Deferir</button>
+            </div>
+          </footer>
+        </article>
       }
-
     </div>
-
   }
-
 </section>

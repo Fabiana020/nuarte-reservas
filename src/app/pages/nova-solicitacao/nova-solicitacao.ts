@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { Item } from '../../models/item';
 import { Professor } from '../../models/professor';
@@ -20,7 +20,7 @@ import {
 
 @Component({
     selector: 'app-nova-solicitacao',
-    imports: [FormsModule],
+    imports: [FormsModule, RouterLink],
     templateUrl: './nova-solicitacao.html',
     styleUrl: './nova-solicitacao.css'
 })

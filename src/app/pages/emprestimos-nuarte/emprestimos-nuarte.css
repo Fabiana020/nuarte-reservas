@@ -1,0 +1,80 @@
+:host {
+  display:block; color:#20242b;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.emprestimos-nuarte { max-width:1120px; margin:40px auto; padding:0 24px 48px; }
+.topo { margin-bottom:28px; }
+h1 { margin:0 0 6px; font-size:clamp(26px,4vw,34px); letter-spacing:-.04em; }
+.topo p { margin:0; color:#626975; line-height:1.6; }
+.grupo { margin-top:30px; }
+.grupo-topo,.card-topo,.itens-topo {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+.grupo-topo { margin-bottom:12px; justify-content:flex-start; }
+h2 { margin:0; font-size:21px; letter-spacing:-.02em; }
+h3 { margin:5px 0 0; font-size:20px; overflow-wrap:anywhere; }
+h4 { margin:0; font-size:15px; }
+.lista,.registros { display:grid; gap:12px; }
+.card,.vazio {
+  background:#fff; border:1px solid #dce1e8; border-radius:14px; padding:24px;
+  box-shadow:0 3px 12px #20242b08;
+}
+.vazio { color:#626975; margin:0; padding:24px; }
+.numero { color:#626975; font-size:13px; font-weight:600; }
+.card-topo { align-items:flex-start; }
+.card-topo > div { flex:1 1 220px; min-width:0; }
+.status,.contador {
+  display:inline-flex; align-items:center; gap:6px; border-radius:20px;
+  padding:5px 10px; font-size:12px; font-weight:650;
+}
+.status::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.contador { color:#414b59; background:#eef2f7; }
+.aguardando { color:#795400; background:#fff3cd; }
+.ativo { color:#5b21b6; background:#ede9fe; }
+.devolvido { color:#166534; background:#dcfce7; }
+.dados {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 24px; padding:16px; margin:16px 0; background:#f7f8fa; border-radius:9px;
+}
+.dados p { margin:0; font-size:14px; overflow-wrap:anywhere; white-space:pre-wrap; }
+.dados strong { display:block; color:#626975; font-size:12px; margin-bottom:5px; font-weight:600; }
+.itens-topo { margin-bottom:12px; }
+.itens-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:10px; }
+.item-reservado,.item-emprestimo {
+  display:flex; align-items:center; gap:12px; border:1px solid #e4e7ec; border-radius:9px; padding:12px; min-width:0;
+}
+.item-reservado img,.item-emprestimo img {
+  display:block; width:64px; height:76px; flex:0 0 64px; object-fit:cover; border-radius:6px; background:#f2f4f7;
+}
+.item-reservado>div,.item-info { flex:1; min-width:0; overflow-wrap:anywhere; }
+.item-reservado strong { font-size:14px; }
+.item-reservado p,.item-info p { margin:4px 0 0; font-size:13px; color:#626975; line-height:1.5; }
+.observacao { white-space:pre-wrap; }
+.acoes { display:flex; justify-content:flex-end; border-top:1px solid #e4e7ec; padding-top:16px; margin-top:16px; }
+.progresso { margin-bottom:16px; }
+progress { display:block; width:100%; height:9px; border:none; border-radius:8px; overflow:hidden; accent-color:#166534; }
+progress::-webkit-progress-bar { background:#e4e7ec; border-radius:8px; }
+progress::-webkit-progress-value { background:#166534; border-radius:8px; }
+.item-acoes { display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+button { font:inherit; font-size:14px; font-weight:650; border:0; border-radius:8px; padding:11px 16px; color:white; cursor:pointer; }
+button:disabled { opacity:.55; cursor:not-allowed; }
+button:focus-visible,summary:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
+.retirar,.atualizar { background:#1d4ed8; }
+.retirar:hover:not(:disabled),.atualizar:hover:not(:disabled) { background:#1e40af; }
+.devolver { background:#166534; }
+.devolver:hover:not(:disabled) { background:#14532d; }
+.erro { background:#fef2f2; color:#991b1b; border-radius:8px; padding:16px; margin-bottom:20px; }
+.erro p { margin:0 0 12px; overflow-wrap:anywhere; }
+.historico summary { cursor:pointer; list-style:none; align-items:center; }
+.historico summary::-webkit-details-marker { display:none; }
+.historico summary::after { content:"▾"; color:#626975; font-size:20px; }
+.historico[open] summary::after { content:"▴"; }
+.historico-descricao { margin:6px 0 0; color:#626975; font-size:13px; }
+@media (max-width:650px) {
+  .emprestimos-nuarte { margin:24px auto; padding-inline:14px; }
+  .card { padding:16px; }
+  .dados { grid-template-columns:1fr; }
+  .item-emprestimo { flex-wrap:wrap; }
+  .item-acoes { width:100%; align-items:flex-start; }
+  .item-acoes button,.acoes button { width:100%; }
+}

@@ -1,30 +1,20 @@
-<a
-  class="card"
-  [routerLink]="['/item', item.id]"
->
-
-  <img
-    [src]="item.imagem"
-    [alt]="item.nome"
-  >
-
+<a class="card" [routerLink]="['/item', item.id]">
+  <img [src]="item.imagem" [alt]="item.nome" loading="lazy">
   <div class="informacoes">
-
-    <p class="categoria">
-      {{ item.categoria }}
-    </p>
-
-    <h2>
-      {{ item.nome }}
-    </h2>
-
-    <span
-      class="status"
+    <p class="categoria">{{ item.categoria }}</p>
+    <h2>{{ item.nome }}</h2>
+    <span class="status"
       [class.disponivel]="item.status === 'DISPONIVEL'"
-    >
-      {{ item.status }}
+      [class.reservado]="item.status === 'RESERVADO'"
+      [class.emprestado]="item.status === 'EMPRESTADO'"
+      [class.manutencao]="item.status === 'MANUTENCAO'">
+      @switch (item.status) {
+        @case ('DISPONIVEL') { Disponível }
+        @case ('RESERVADO') { Reservado }
+        @case ('EMPRESTADO') { Emprestado }
+        @case ('MANUTENCAO') { Em manutenção }
+        @default { {{ item.status }} }
+      }
     </span>
-
   </div>
-
 </a>

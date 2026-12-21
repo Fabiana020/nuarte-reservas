@@ -7,9 +7,23 @@
     </p>
   </div>
 
-  @if (solicitacoes.length === 0) {
+  @if (carregando) {
+
+    <div class="vazio" role="status">
+      <p>Carregando suas solicitações...</p>
+    </div>
+
+  } @else if (erro) {
+
+    <div class="vazio" role="alert">
+      <p>{{ erro }}</p>
+      <button class="tentar" type="button" (click)="carregarSolicitacoes()">Tentar novamente</button>
+    </div>
+
+  } @else if (solicitacoes.length === 0) {
 
     <div class="vazio">
+      <h2>Nenhuma solicitação encontrada</h2>
       <p>Você ainda não realizou nenhuma solicitação.</p>
     </div>
 
@@ -113,7 +127,12 @@
 
           <div class="itens">
 
-            <h3>Itens solicitados</h3>
+            <div class="itens-topo">
+              <h3>Itens solicitados</h3>
+              <span class="contador">{{ solicitacao.itens.length }} {{ solicitacao.itens.length === 1 ? 'item' : 'itens' }}</span>
+            </div>
+
+            <div class="itens-grid">
 
             @for (item of solicitacao.itens; track item.id) {
 
@@ -122,6 +141,7 @@
                 <img
                   [src]="item.imagem"
                   [alt]="item.nome"
+                  loading="lazy"
                 >
 
                 <div>
@@ -132,6 +152,7 @@
               </div>
 
             }
+            </div>
 
           </div>
 

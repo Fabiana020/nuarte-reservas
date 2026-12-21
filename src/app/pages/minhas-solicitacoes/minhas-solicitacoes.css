@@ -1,53 +1,163 @@
+:host {
+  display: block;
+  color: #20242b;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.minhas-solicitacoes {
+  max-width: 1120px;
+  margin: 40px auto;
+  padding: 0 24px 48px;
+}
+.topo { margin-bottom: 28px; }
+.topo h1 {
+  margin: 0 0 6px;
+  font-size: clamp(26px, 4vw, 34px);
+  letter-spacing: -.04em;
+}
+.topo p, .vazio p {
+  margin: 0;
+  color: #626975;
+  line-height: 1.6;
+}
+.lista { display: grid; gap: 20px; }
+.solicitacao-card, .vazio {
+  border: 1px solid #dce1e8;
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 3px 12px #20242b08;
+}
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cabecalho > div { min-width: 0; flex: 1 1 240px; }
+.numero { color: #626975; font-size: 13px; font-weight: 600; }
+.cabecalho h2 {
+  margin: 6px 0 0;
+  font-size: 21px;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
 .status {
-  display: inline-block;
-  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  box-sizing: border-box;
   border-radius: 20px;
-  font-size: 14px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: #414b59;
+  background: #eef2f7;
+}
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: currentColor;
+  border-radius: 50%;
+}
+.aguardando-professor { background: #fff3cd; color: #795400; }
+.aguardando-nuarte { background: #e0f2fe; color: #075985; }
+.indeferida, .negada-nuarte { background: #fee2e2; color: #991b1b; }
+.aprovada { background: #dcfce7; color: #166534; }
+.emprestada { background: #ede9fe; color: #5b21b6; }
+.finalizada { background: #eef2f7; color: #414b59; }
+.dados {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 24px;
+  margin: 20px 0;
+  padding: 16px;
+  border-radius: 9px;
+  background: #f7f8fa;
+}
+.dados > p { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.dados > p strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #626975;
+  font-size: 12px;
   font-weight: 600;
 }
-
-.aguardando-professor {
-  background: #fff3cd;
-  color: #664d03;
-}
-
-.aguardando-nuarte {
-  background: #cff4fc;
-  color: #055160;
-}
-
-.indeferida {
-  background: #f8d7da;
-  color: #842029;
-}
-
 .observacao {
-  margin-top: 16px;
-  padding: 16px;
+  grid-column: 1 / -1;
+  padding: 12px;
   border-radius: 8px;
-  background: #f8d7da;
+  color: #991b1b;
+  background: #fef2f2;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
-
-.observacao p {
-  margin: 6px 0 0;
+.observacao p { margin: 6px 0 0; white-space: pre-wrap; }
+.itens { border-top: 1px solid #e4e7ec; padding-top: 16px; }
+.itens-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
 }
-
-.aprovada {
-  background: #d1e7dd;
-  color: #0f5132;
+.itens h3 { margin: 0; font-size: 15px; }
+.contador {
+  font-size: 12px;
+  font-weight: 650;
+  color: #414b59;
+  background: #eef2f7;
+  border-radius: 20px;
+  padding: 4px 10px;
 }
-
-.negada-nuarte {
-  background: #f8d7da;
-  color: #842029;
+.itens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 10px;
 }
-
-.emprestada {
-  background: #e2e3e5;
-  color: #41464b;
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #e4e7ec;
+  border-radius: 9px;
+  min-width: 0;
 }
-
-.finalizada {
-  background: #d1e7dd;
-  color: #0f5132;
+.item img {
+  display: block;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #f2f4f7;
+}
+.item > div { min-width: 0; overflow-wrap: anywhere; }
+.item strong { font-size: 14px; }
+.item p { margin: 4px 0 0; color: #626975; font-size: 13px; }
+.vazio { text-align: center; padding: 48px 24px; }
+.vazio h2 { margin: 0 0 8px; font-size: 19px; }
+.tentar {
+  margin-top: 16px;
+  background: #1d4ed8;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.tentar:hover { background: #1e40af; }
+.tentar:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .minhas-solicitacoes { margin: 24px auto; padding-inline: 14px; }
+  .solicitacao-card { padding: 16px; }
+  .dados { grid-template-columns: 1fr; }
 }

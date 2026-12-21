@@ -1,2 +1,33 @@
-<section class="painel"><h1>Meu perfil</h1>@if (usuario(); as u) { <p><strong>Nome:</strong> {{u.nome}}</p><p><strong>Matrícula:</strong> {{u.matricula}}</p><p><strong>E-mail:</strong> {{u.email}}</p><p><strong>Campus:</strong> {{u.campus}}</p><p><strong>Papéis:</strong> {{u.papeis.join(', ')}}</p>
-<h2>Preferências de comunicação</h2><p>O envio externo de e-mail e SMS ainda não está integrado.</p><form (ngSubmit)="salvar()"><label><input type="checkbox" name="email" [(ngModel)]="receberEmail"> Receber e-mail</label><label><input type="checkbox" name="sms" [(ngModel)]="receberSms"> Receber SMS</label><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" maxlength="20" [(ngModel)]="telefone"><button [disabled]="salvando()">Salvar preferências</button></form>@if(erro()){<p role="alert">{{erro()}}</p>}@if(sucesso()){<p role="status">{{sucesso()}}</p>} }</section>
+<section class="perfil">
+  <header class="topo"><h1>Meu perfil</h1></header>
+  @if (usuario(); as u) {
+    <div class="conteudo">
+      <section class="painel" aria-labelledby="dados-pessoais">
+        <div class="identidade">
+          <span class="avatar" aria-hidden="true">{{ u.nome.charAt(0).toUpperCase() }}</span>
+          <div><h2 id="dados-pessoais">{{u.nome}}</h2><p>{{u.campus}}</p></div>
+        </div>
+        <dl>
+          <div><dt>Matrícula</dt><dd>{{u.matricula}}</dd></div>
+          <div><dt>E-mail</dt><dd>{{u.email}}</dd></div>
+          <div><dt>Papéis</dt><dd class="papeis">@for (papel of u.papeis; track papel) { <span>{{ papel }}</span> }</dd></div>
+        </dl>
+      </section>
+      <section class="painel" aria-labelledby="preferencias">
+        <h2 id="preferencias">Preferências de comunicação</h2>
+        <p class="aviso">O envio externo de e-mail e SMS ainda não está integrado.</p>
+        <form (ngSubmit)="salvar()">
+          <label class="opcao"><input type="checkbox" name="email" [(ngModel)]="receberEmail" [disabled]="salvando()"> Receber e-mail</label>
+          <label class="opcao"><input type="checkbox" name="sms" [(ngModel)]="receberSms" [disabled]="salvando()"> Receber SMS</label>
+          <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" name="telefone" type="tel" maxlength="20" [(ngModel)]="telefone" autocomplete="tel" [disabled]="salvando()">
+          </div>
+          @if(erro()){<p class="erro" role="alert">{{erro()}}</p>}
+          @if(sucesso()){<p class="sucesso" role="status">{{sucesso()}}</p>}
+          <button [disabled]="salvando()">{{ salvando() ? 'Salvando...' : 'Salvar preferências' }}</button>
+        </form>
+      </section>
+    </div>
+  }
+</section>

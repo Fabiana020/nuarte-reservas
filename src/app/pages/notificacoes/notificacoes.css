@@ -1,8 +1,8 @@
 
 .central-notificacoes {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 32px 20px;
+    max-width: 1120px;
+    margin: 40px auto;
+    padding: 0 24px 48px;
     color: #222;
 }
 
@@ -16,12 +16,13 @@
 
 .cabecalho h1 {
     margin: 0 0 8px;
-    font-size: 28px;
+    font-size: clamp(26px, 4vw, 34px);
+    letter-spacing: -.04em;
 }
 
 .cabecalho p {
     margin: 0;
-    color: #666;
+    color: var(--texto-secundario);
     line-height: 1.5;
 }
 
@@ -42,7 +43,7 @@
 }
 
 .filtros button {
-    border: 1px solid #ddd;
+    border: 1px solid var(--borda);
     border-radius: 20px;
     padding: 9px 18px;
     background: #fff;
@@ -52,15 +53,15 @@
 }
 
 .filtros button.selecionado {
-    background: #2563eb;
+    background: #1d4ed8;
     color: #fff;
-    border-color: #2563eb;
+    border-color: #1d4ed8;
 }
 
 .notificacao {
-    border: 1px solid #ddd;
-    border-left: 4px solid #ddd;
-    border-radius: 10px;
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--borda);
+    border-radius: 14px;
     background: #fff;
     padding: 20px;
     margin-bottom: 14px;
@@ -68,7 +69,7 @@
 }
 
 .notificacao.nao-lida {
-    border-left-color: #2563eb;
+    border-left-color: #1d4ed8;
     background: #eff6ff;
 }
 
@@ -94,7 +95,7 @@
 
 .notificacao small {
     font-size: 12px;
-    color: #666;
+    color: var(--texto-secundario);
 }
 
 .indicador {
@@ -114,7 +115,7 @@
     display: inline-block;
     border: 1px solid transparent;
     padding: 9px 14px;
-    border-radius: 6px;
+    border-radius: 8px;
     font: inherit;
     font-size: 14px;
     text-decoration: none;
@@ -122,7 +123,7 @@
 }
 
 .botao.principal {
-    background: #2563eb;
+    background: #1d4ed8;
     color: #fff;
 }
 
@@ -139,14 +140,15 @@ button:disabled {
 
 button:focus-visible,
 a:focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #1d4ed8;
     outline-offset: 3px;
 }
 
 .vazio {
     text-align: center;
     padding: 40px 20px;
-    background: #f8f8f8;
+    background: #fff;
+    border: 1px solid var(--borda);
     border-radius: 12px;
 }
 
@@ -155,20 +157,21 @@ a:focus-visible {
 }
 
 .vazio p {
-    color: #666;
+    color: var(--texto-secundario);
 }
 
 .erro {
     background: #fef2f2;
     color: #b91c1c;
     padding: 12px;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
 @media (max-width: 600px) {
 
     .central-notificacoes {
-        padding: 20px 12px;
+        margin: 24px auto;
+        padding: 0 14px 32px;
     }
 
     .cabecalho {
@@ -183,3 +186,9 @@ a:focus-visible {
         text-align: center;
     }
 }
+
+.notificacao { box-shadow:0 3px 12px #20242b08; }
+.indicador { background:#eaf0ff; padding:4px 10px; border-radius:20px; }
+.botao { font-weight:650; }
+.botao:hover:not(:disabled) { filter:brightness(.96); }
+.resumo { background:#fff; border:1px solid var(--borda); border-radius:12px; padding:14px; }

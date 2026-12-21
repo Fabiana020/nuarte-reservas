@@ -1,10 +1,44 @@
-<header class="navbar"><a routerLink="/catalogo" class="logo">NUARTE</a><nav>
-<a routerLink="/catalogo">Catálogo</a>
-@if (auth.usuario(); as usuario) {
- @if (auth.temPapel('ALUNO')) { <a routerLink="/minhas-solicitacoes">Minhas solicitações</a><a routerLink="/solicitacao/nova">Solicitação</a><a routerLink="/meus-interesses">Meus interesses</a> }
- @if (auth.temPapel('PROFESSOR')) { <a routerLink="/professor/solicitacoes">Avaliar solicitações</a> }
- @if (auth.temPapel('BOLSISTA','RESPONSAVEL')) { <a routerLink="/nuarte/solicitacoes">Solicitações NUARTE</a><a routerLink="/nuarte/emprestimos">Empréstimos</a><a routerLink="/nuarte/itens">Itens</a><a routerLink="/nuarte/categorias">Categorias</a> }
- @if (auth.temPapel('RESPONSAVEL')) { <a routerLink="/nuarte/bolsistas">Bolsistas</a> }
- <app-sino-notificacoes></app-sino-notificacoes><a routerLink="/perfil">{{ usuario.nome }} — Perfil</a><button type="button" (click)="auth.sair()">Sair</button>
-} @else { <a routerLink="/login">Entrar</a> }
-</nav></header>
+<header class="navbar">
+  <div class="barra">
+    <a routerLink="/catalogo" class="logo" aria-label="NUARTE, catálogo">
+      <span class="marca">NUARTE</span>
+      <small>IFRN · Parnamirim</small>
+    </a>
+
+    @if (auth.usuario(); as usuario) {
+      <div class="conta">
+        <app-sino-notificacoes></app-sino-notificacoes>
+        <a routerLink="/perfil" class="perfil" routerLinkActive="ativo" ariaCurrentWhenActive="page">
+          <span class="avatar" aria-hidden="true">{{ usuario.nome.charAt(0).toUpperCase() }}</span>
+          <span class="identidade"><strong>{{ usuario.nome }}</strong><small>Meu perfil</small></span>
+        </a>
+        <button class="sair" type="button" (click)="auth.sair()">Sair</button>
+      </div>
+    } @else {
+      <a routerLink="/login" class="entrar" routerLinkActive="ativo" ariaCurrentWhenActive="page">Entrar</a>
+    }
+  </div>
+
+  <nav aria-label="Navegação principal">
+    <a routerLink="/catalogo" routerLinkActive="ativo" ariaCurrentWhenActive="page">Catálogo</a>
+    @if (auth.usuario()) {
+      @if (auth.temPapel('ALUNO')) {
+        <a routerLink="/minhas-solicitacoes" routerLinkActive="ativo" ariaCurrentWhenActive="page">Minhas solicitações</a>
+        <a routerLink="/solicitacao/nova" routerLinkActive="ativo" ariaCurrentWhenActive="page">Solicitação</a>
+        <a routerLink="/meus-interesses" routerLinkActive="ativo" ariaCurrentWhenActive="page">Meus interesses</a>
+      }
+      @if (auth.temPapel('PROFESSOR')) {
+        <a routerLink="/professor/solicitacoes" routerLinkActive="ativo" ariaCurrentWhenActive="page">Avaliar solicitações</a>
+      }
+      @if (auth.temPapel('BOLSISTA','RESPONSAVEL')) {
+        <a routerLink="/nuarte/solicitacoes" routerLinkActive="ativo" ariaCurrentWhenActive="page">Solicitações NUARTE</a>
+        <a routerLink="/nuarte/emprestimos" routerLinkActive="ativo" ariaCurrentWhenActive="page">Empréstimos</a>
+        <a routerLink="/nuarte/itens" routerLinkActive="ativo" ariaCurrentWhenActive="page">Itens</a>
+        <a routerLink="/nuarte/categorias" routerLinkActive="ativo" ariaCurrentWhenActive="page">Categorias</a>
+      }
+      @if (auth.temPapel('RESPONSAVEL')) {
+        <a routerLink="/nuarte/bolsistas" routerLinkActive="ativo" ariaCurrentWhenActive="page">Bolsistas</a>
+      }
+    }
+  </nav>
+</header>

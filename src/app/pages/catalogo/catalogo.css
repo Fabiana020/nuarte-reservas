@@ -1,24 +1,8 @@
-.catalogo {
-  padding: 40px;
-}
-
-.topo {
-  margin-bottom: 30px;
-}
-
-.topo h1 {
-  margin-bottom: 5px;
-}
-
-.topo p {
-  color: #666;
-}
-
-.grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(auto-fill, minmax(220px, 1fr));
-
-  gap: 25px;
-}
+.catalogo { max-width:1320px; margin:40px auto; padding:0 28px 48px; }
+.topo { margin-bottom:28px; }
+.topo h1 { margin:0 0 6px; font-size:clamp(26px,4vw,34px); letter-spacing:-.04em; }
+.topo p { margin:0; color:var(--texto-secundario); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr)); gap:20px; align-items:stretch; }
+.grid > p { grid-column:1/-1; background:#fff; border:1px solid var(--borda); border-radius:12px; padding:24px; margin:0; }
+.grid > button { justify-self:start; border:0; background:var(--primario); color:#fff; border-radius:8px; padding:10px 16px; font-size:14px; font-weight:650; }
+@media(max-width:500px){.catalogo{margin:24px auto;padding-inline:14px}.grid{gap:14px}}
